@@ -1,0 +1,469 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { home, site } from '../data/site';
+import portrait from '../assets/portrait-harry-gozo.jpg';
+
+const projets = (await getCollection('projets', (p) => p.data.surLaHome)).sort((a, b) => a.data.ordre - b.data.ordre);
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<Base titre={home.seo.titre} description={home.seo.description}>
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="label status">
+          <span class="dot dot--pulse" aria-hidden="true"></span>[ {site.statut} ]
+        </p>
+        <h1 class="title">
+          <span class="ln"><span style="--i:0">Je rends simples</span></span>
+          <span class="ln"><span style="--i:1">les produits</span></span>
+          <span class="ln"><span style="--i:2" class="accent">complexes.</span></span>
+        </h1>
+        <p class="rotator">
+          → <span class="sr-only">Je conçois des </span><span
+            class="accent"
+            data-rotator={JSON.stringify(home.motsDefilants)}
+            aria-live="off">{home.motsDefilants[0]}</span
+          ><span class="caret accent" aria-hidden="true">_</span>
+        </p>
+        <p class="lead intro">
+          Product Designer depuis 4 ans, je conçois des plateformes SaaS B2B et des services publics, de la recherche
+          utilisateur jusqu'à la mise en production.
+        </p>
+        <div class="ctas">
+          <a href="#projets" class="btn btn--accent">Voir mes projets <span class="arr" aria-hidden="true">→</span></a>
+          <a href={site.cv} class="btn btn--outline" download>Télécharger mon CV</a>
+        </div>
+        <a href="/a-propos" class="more">Découvrir mon parcours <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <figure class="hero-photo">
+        <div class="photo">
+          <Image
+            src={portrait}
+            alt="Portrait de Harry Gozo en extérieur"
+            widths={[400, 600, 920]}
+            sizes="(max-width: 900px) 90vw, 460px"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <figcaption class="caption"><span>(HARRY GOZO)</span><span>PRODUCT DESIGNER</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- PREUVES -->
+    <section class="proofs" aria-label="En bref">
+      {
+        home.preuves.map((p) => (
+          <div class="proof">
+            <p class="label">{p.k}</p>
+            <p class="proof-v" set:html={p.v} />
+          </div>
+        ))
+      }
+    </section>
+  </main>
+
+  <!-- BANDEAU DE COMPÉTENCES -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {
+        [0, 1].map(() =>
+          home.competences.map((c) => (
+            <>
+              <span>{c}</span>
+              <span class="accent">/</span>
+            </>
+          )),
+        )
+      }
+    </div>
+  </div>
+  <p class="sr-only">Compétences : {home.competences.join(', ')}.</p>
+
+  <!-- PROJETS -->
+  <section id="projets" class="container section-projets">
+    <div class="section-head" data-reveal>
+      <div>
+        <p class="label">(Projets sélectionnés)</p>
+        <h2 class="h2 head-title">Des problèmes complexes, des solutions testées</h2>
+      </div>
+      <a href="/projets" class="more-dark">Tous les projets <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+
+    {
+      projets.map((p) => (
+        <a href={`/projets/${p.id}`} class="card home-card" data-reveal>
+          <div class="home-card-vis">
+            <div class="vis" style={`background:${p.data.couleur}`}>
+              {p.data.vignetteHome && (
+                <Image
+                  src={p.data.vignetteHome}
+                  alt={p.data.altVignette}
+                  widths={[560, 800, 1120, 1600]}
+                  sizes="(max-width: 1000px) 92vw, 720px"
+                />
+              )}
+            </div>
+          </div>
+          <div class="home-card-body">
+            <p class="label">({pad(p.data.ordre)})</p>
+            <div class="tags">
+              {p.data.tagsHome.map((t) => (
+                <span class="tag">{t}</span>
+              ))}
+            </div>
+            <h3 class="card-title">{p.data.titre}</h3>
+            <p class="card-pitch">{p.data.pitch}</p>
+            <div class="kpi">
+              <span class="kpi-v">{p.data.kpi.valeur}</span>
+              <span class="kpi-l">{p.data.kpi.libelle}</span>
+            </div>
+            <span class="card-cta">
+              Voir l'étude de cas <span class="arr" aria-hidden="true">→</span>
+            </span>
+          </div>
+        </a>
+      ))
+    }
+  </section>
+
+  <!-- MÉTHODE -->
+  <section id="methode" class="container section-methode">
+    <p class="label" data-reveal>(Ma méthode)</p>
+    <h2 class="h2 methode-title" data-reveal>Comment je travaille</h2>
+    <ol class="steps">
+      {
+        home.methode.map((s) => (
+          <li class="step" data-reveal>
+            <p class="step-n">{s.n}</p>
+            <h3 class="step-t">{s.t}</h3>
+            <p class="step-d">{s.d}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <!-- REPÈRES -->
+  <section class="container section-reperes" aria-labelledby="reperes-titre">
+    <h2 id="reperes-titre" class="label" data-reveal>(Quelques repères)</h2>
+    <div class="stats">
+      {
+        home.reperes.map((k) => (
+          <div class="stat" data-reveal>
+            <p class="stat-v">{k.v}</p>
+            <p class="stat-l">{k.l}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero */
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 56px;
+    align-items: flex-end;
+    padding: clamp(56px, 8vw, 88px) 0 72px;
+  }
+  .hero-text {
+    flex: 1 1 560px;
+    min-width: 0;
+  }
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+  .title {
+    font-size: clamp(46px, 6vw, 92px);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    font-weight: 500;
+  }
+  .rotator {
+    margin-top: 28px;
+    font-family: var(--mono);
+    font-size: 15px;
+    min-height: 1.5em;
+  }
+  .intro {
+    margin-top: 28px;
+    max-width: 560px;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 36px;
+  }
+  .more {
+    display: inline-block;
+    margin-top: 24px;
+    font-size: 15px;
+    color: var(--grey);
+  }
+  .hero-photo {
+    flex: 1 1 340px;
+    max-width: 460px;
+  }
+  .photo {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--line);
+    animation: reveal-up 1.3s 0.35s var(--ease-io) both;
+  }
+  .photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 54% 40%;
+    animation: zoom-out 2s 0.35s var(--ease-out) both;
+  }
+  .caption {
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--grey);
+  }
+
+  /* Preuves */
+  .proofs {
+    display: flex;
+    flex-wrap: wrap;
+    border-block: 1px solid var(--line);
+  }
+  .proof {
+    flex: 1 1 260px;
+    padding: 24px;
+  }
+  .proof:first-child {
+    padding-left: 0;
+  }
+  .proof + .proof {
+    border-left: 1px solid var(--line);
+  }
+  .proof .label {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+  }
+  .proof-v {
+    margin-top: 6px;
+    font-size: 17px;
+  }
+  .proof-v :global(strong) {
+    font-weight: 600;
+  }
+  @media (max-width: 860px) {
+    .proof {
+      padding-left: 0;
+    }
+    .proof + .proof {
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+  }
+
+  /* Bandeau */
+  .marquee {
+    overflow: hidden;
+    padding: 56px 0;
+    white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-flex;
+    gap: 40px;
+    font-size: clamp(32px, 4.4vw, 64px);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    animation: marquee 32s linear infinite;
+    padding-right: 40px;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Projets */
+  .section-projets {
+    padding-top: 48px;
+    padding-bottom: 40px;
+  }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 56px;
+  }
+  .head-title {
+    margin-top: 16px;
+    max-width: 760px;
+  }
+  .more-dark {
+    font-size: 15px;
+  }
+  .home-card {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    text-decoration: none;
+    color: var(--text);
+    padding: 40px 0;
+    border-top: 1px solid var(--line);
+  }
+  .home-card:hover {
+    color: var(--text);
+  }
+  .home-card-vis {
+    flex: 1 1 560px;
+    min-width: 0;
+    perspective: 1200px;
+  }
+  .vis {
+    border-radius: 6px;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    transition: transform 0.7s var(--ease-out), box-shadow 0.7s var(--ease-out);
+  }
+  .vis :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .home-card:hover .vis {
+    transform: translateY(-10px) rotate(-0.6deg);
+    box-shadow: 0 30px 60px -30px rgb(14 14 14 / 0.35);
+  }
+  .home-card-body {
+    flex: 1 1 380px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tags .tag {
+    padding: 5px 12px;
+  }
+  .card-title {
+    font-size: clamp(26px, 2.4vw, 32px);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    font-weight: 500;
+  }
+  .card-pitch {
+    font-size: 17px;
+    color: var(--text-2);
+  }
+  .kpi {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .kpi-v {
+    font-size: 44px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .kpi-l {
+    font-size: 15px;
+    color: var(--grey);
+  }
+  .card-cta {
+    font-weight: 500;
+    font-size: 16px;
+  }
+  .home-card:hover .card-cta {
+    color: var(--accent);
+  }
+
+  /* Méthode */
+  .section-methode {
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+  .methode-title {
+    margin: 16px 0 56px;
+  }
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+  .step {
+    padding: 28px 28px 28px 0;
+    border-top: 2px solid var(--text);
+  }
+  .step-n {
+    margin-bottom: 40px;
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--accent);
+  }
+  .step-t {
+    margin-bottom: 12px;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .step-d {
+    font-size: 16px;
+    color: var(--text-2);
+  }
+
+  /* Repères */
+  .section-reperes {
+    padding-bottom: 112px;
+  }
+  .section-reperes > .label {
+    margin-bottom: 40px;
+    font-weight: 400;
+  }
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .stat {
+    flex: 1 1 280px;
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+  }
+  .stat-v {
+    font-size: clamp(72px, 9vw, 132px);
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+    font-weight: 500;
+  }
+  .stat-l {
+    margin-top: 16px;
+    font-size: 17px;
+    color: var(--text-2);
+    max-width: 300px;
+  }
+</style>

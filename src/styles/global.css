@@ -1,0 +1,318 @@
+/* ==========================================================================
+   Tokens (direction visuelle, doc 05)
+   ========================================================================== */
+:root {
+  --bg: #f4f3ef;
+  --text: #0e0e0e;
+  --grey: #6b6862;
+  --text-2: #3d3b37;
+  --line: #dad8d2;
+  --line-strong: #cfccc5;
+  --accent: #3a2bff;
+  --accent-dark: #7c70ff;
+  --accent-dark-2: #a49cff;
+  --card: #ffffff;
+  --card-line: #e4e2dc;
+
+  --font: 'Geist Variable', 'Geist', system-ui, -apple-system, sans-serif;
+  --mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, monospace;
+
+  --max: 1280px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --radius: 8px;
+  --ease-out: cubic-bezier(0.2, 0.7, 0, 1);
+  --ease-io: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+/* Transitions entre pages, sans JS (Chrome, Edge, Safari 18+) */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 18px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+a {
+  color: inherit;
+}
+a:hover {
+  color: var(--accent);
+}
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  background: var(--text);
+  color: var(--bg);
+  padding: 10px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 12px;
+  color: var(--bg);
+}
+
+/* ==========================================================================
+   Mise en page
+   ========================================================================== */
+.container {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+.label {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--grey);
+  text-transform: uppercase;
+}
+.h2 {
+  font-size: clamp(34px, 4vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+}
+.lead {
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+.accent {
+  color: var(--accent);
+}
+
+/* Boutons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  border-radius: 999px;
+  font-weight: 500;
+  padding: 16px 26px;
+  font-size: 16px;
+  line-height: 1.2;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+.btn--accent {
+  background: var(--accent);
+  color: #fff;
+}
+.btn--accent:hover {
+  background: #2a1de0;
+  color: #fff;
+}
+.btn--dark {
+  background: var(--text);
+  color: var(--bg);
+  padding: 11px 18px;
+  font-size: 15px;
+}
+.btn--dark:hover {
+  background: var(--accent);
+  color: #fff;
+}
+.btn--outline {
+  border: 1px solid var(--text);
+  padding: 15px 26px;
+}
+.btn--outline:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+.arr {
+  display: inline-block;
+  transition: transform 0.3s var(--ease-out);
+}
+a:hover .arr,
+.card:hover .arr {
+  transform: translateX(6px);
+}
+
+.tag {
+  display: inline-block;
+  font-size: 13px;
+  line-height: 1.3;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+.tag--status {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+  flex: none;
+}
+
+/* ==========================================================================
+   Animations au chargement (CSS pur : rien ne clignote avant le JS)
+   ========================================================================== */
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes reveal-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes reveal-down {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes reveal-right {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes zoom-out {
+  from {
+    transform: scale(1.25);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(58 43 255 / 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgb(58 43 255 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(58 43 255 / 0);
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Titre qui monte ligne par ligne */
+.ln {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.ln > span {
+  display: inline-block;
+  animation: up 1s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 0.12s + 0.05s);
+}
+.dot--pulse {
+  animation: pulse 2s infinite;
+}
+.caret {
+  animation: blink 1s steps(1) infinite;
+}
+
+/* Éléments révélés au scroll : masqués seulement si le JS tourne */
+.js [data-reveal] {
+  opacity: 0;
+}
+
+/* Tout couper si l'utilisateur le demande */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+  }
+  @view-transition {
+    navigation: none;
+  }
+}

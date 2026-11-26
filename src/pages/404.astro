@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base titre="Page introuvable · Harry Gozo" description="Cette page n'existe pas ou a été déplacée.">
+  <main class="container wrap">
+    <p class="label">(Erreur 404)</p>
+    <h1 class="title">
+      <span class="ln"><span style="--i:0">Cette page</span></span>
+      <span class="ln"><span style="--i:1" class="accent">s'est égarée.</span></span>
+    </h1>
+    <div class="ctas">
+      <a href="/" class="btn btn--accent">Retour à l'accueil <span class="arr" aria-hidden="true">→</span></a>
+      <a href="/projets" class="btn btn--outline">Voir les projets</a>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .wrap {
+    padding-top: clamp(80px, 12vw, 160px);
+    padding-bottom: 160px;
+  }
+  .title {
+    margin-top: 24px;
+    font-size: clamp(52px, 8vw, 128px);
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    font-weight: 500;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 48px;
+  }
+</style>

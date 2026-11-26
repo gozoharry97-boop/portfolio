@@ -1,0 +1,242 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { about } from '../data/site';
+import portrait from '../assets/portrait-harry-gozo.jpg';
+
+const lignes = ['Je conçois pour ceux', 'que les systèmes', 'complexes laissent'];
+---
+
+<Base titre={about.seo.titre} description={about.seo.description}>
+  <main class="container">
+    <section class="hero">
+      <figure class="hero-photo">
+        <div class="photo">
+          <Image
+            src={portrait}
+            alt="Portrait de Harry Gozo en extérieur"
+            widths={[400, 700, 1040]}
+            sizes="(max-width: 900px) 90vw, 520px"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <figcaption class="caption">(PARIS, 2026)</figcaption>
+      </figure>
+      <div class="hero-text">
+        <p class="label">[ Product Designer · Paris ]</p>
+        <h1 class="title">
+          {lignes.map((l, i) => <span class="ln"><span style={`--i:${i}`}>{l}</span></span>)}
+          <span class="ln"><span style="--i:3" class="accent">de côté.</span></span>
+        </h1>
+        <div class="bio">
+          {about.bio.map((p) => <p>{p}</p>)}
+          <p class="bio-end">{about.bioFin}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Quelques repères">
+      {
+        about.reperes.map((k) => (
+          <div class="stat" data-reveal>
+            <p class={k.accent ? 'stat-v accent' : 'stat-v'}>{k.v}</p>
+            <p class="stat-l">{k.l}</p>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="parcours" aria-labelledby="parcours-titre">
+      <p class="label" data-reveal>(Parcours)</p>
+      <h2 id="parcours-titre" class="h2 parcours-title" data-reveal>
+        Un parcours entre produits complexes et services publics
+      </h2>
+      <div class="timeline" data-timeline>
+        <div class="tl-line" data-timeline-line aria-hidden="true"></div>
+        <ol class="jobs">
+          {
+            about.parcours.map((j) => (
+              <li class="job" data-reveal>
+                <span class="tl-dot" aria-hidden="true" />
+                <div class="job-when">
+                  <p class="label job-date">
+                    {j.n} · {j.date}
+                  </p>
+                  {j.badge && <span class="badge">Disponible</span>}
+                </div>
+                <div class="job-body">
+                  <h3 class="job-org">{j.org}</h3>
+                  <p class="job-role">{j.role}</p>
+                  <p class="job-d">{j.d}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 64px;
+    padding: clamp(56px, 8vw, 88px) 0 96px;
+    align-items: flex-start;
+  }
+  .hero-photo {
+    flex: 1 1 360px;
+    max-width: 520px;
+  }
+  .photo {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--line);
+    animation: reveal-right 1.4s 0.2s var(--ease-io) both;
+  }
+  .photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 54% 40%;
+    animation: zoom-out 2.2s 0.2s var(--ease-out) both;
+  }
+  .caption {
+    margin-top: 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--grey);
+  }
+  .hero-text {
+    flex: 1 1 520px;
+    min-width: 0;
+  }
+  .title {
+    margin-top: 28px;
+    font-size: clamp(40px, 4.3vw, 66px);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    font-weight: 500;
+  }
+  .bio {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--text-2);
+    max-width: 620px;
+  }
+  .bio-end {
+    color: var(--text);
+  }
+
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding-bottom: 112px;
+  }
+  .stat {
+    flex: 1 1 280px;
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+  }
+  .stat-v {
+    font-size: clamp(72px, 8vw, 120px);
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+    font-weight: 500;
+  }
+  .stat-l {
+    margin-top: 14px;
+    font-size: 17px;
+    color: var(--text-2);
+  }
+
+  .parcours {
+    padding-bottom: 128px;
+  }
+  .parcours-title {
+    margin: 16px 0 56px;
+    max-width: 820px;
+  }
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+  .tl-line {
+    position: absolute;
+    left: 6px;
+    top: 8px;
+    bottom: 56px;
+    width: 2px;
+    background: var(--accent);
+    transform-origin: top;
+  }
+  .jobs {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .job {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 48px;
+    padding-bottom: 48px;
+  }
+  .tl-dot {
+    position: absolute;
+    left: -40px;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+  }
+  .job-when {
+    flex: 0 1 260px;
+  }
+  .job-date {
+    text-transform: none;
+    letter-spacing: 0.02em;
+  }
+  .badge {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  .job-body {
+    flex: 1 1 520px;
+    min-width: 0;
+  }
+  .job-org {
+    font-size: 26px;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .job-role {
+    margin: 6px 0 14px;
+    font-size: 15px;
+    color: var(--grey);
+  }
+  .job-d {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text-2);
+    max-width: 680px;
+  }
+</style>

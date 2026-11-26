@@ -1,0 +1,287 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { projetsPage } from '../../data/site';
+
+const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
+const pad = (n: number) => String(n).padStart(2, '0');
+const filtres = [
+  { id: 'tous', label: 'Tous' },
+  { id: 'b2b', label: 'SaaS B2B' },
+  { id: 'mobile', label: 'Mobile' },
+  { id: 'ecole', label: 'Académique & diplôme' },
+].map((f) => ({
+  ...f,
+  n: f.id === 'tous' ? projets.length : projets.filter((p) => p.data.categories.includes(f.id as never)).length,
+}));
+---
+
+<Base titre={projetsPage.seo.titre} description={projetsPage.seo.description}>
+  <main class="container page">
+    <section class="intro">
+      <p class="label">(Projets · {projets.length})</p>
+      <h1 class="title">
+        <span class="ln"><span style="--i:0">Des sujets opaques,</span></span>
+        <span class="ln"><span style="--i:1" class="accent">rendus lisibles.</span></span>
+      </h1>
+      <p class="lead text">
+        Un produit en production, un projet de diplôme mené seul, et des projets académiques en équipe. Chaque étude de
+        cas précise ce que j'ai fait moi-même.
+      </p>
+    </section>
+
+    <div class="filters" role="group" aria-label="Filtrer les projets" data-filters>
+      {
+        filtres.map((f, i) => (
+          <button type="button" class="chip" data-filter={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {f.label} <span class="chip-n">{f.n}</span>
+          </button>
+        ))
+      }
+    </div>
+    <p class="sr-only" aria-live="polite" data-filter-status></p>
+
+    <div class="grid" data-grid>
+      {
+        projets.map((p, i) => (
+          <a
+            href={`/projets/${p.id}`}
+            class="card grid-card"
+            data-cats={p.data.categories.join(' ')}
+            style={`--d:${i * 0.08}s`}
+          >
+            <div class="vis" style={`background:${p.data.couleur}`}>
+              <Image
+                src={p.data.vignetteProjets}
+                alt={p.data.altVignette}
+                widths={[520, 800, 1200, 1600]}
+                sizes="(max-width: 1100px) 92vw, 600px"
+              />
+              <span class={p.data.statut === 'En production' ? 'status status--live' : 'status'}>
+                {p.data.statut.replace(' · solo', '')}
+              </span>
+            </div>
+            <div class="meta">
+              <span>
+                ({pad(p.data.ordre)}) {p.data.nom}
+              </span>
+              <span>{p.data.metaCarte}</span>
+            </div>
+            <h2 class="card-title">{p.data.titre}</h2>
+            <div class="kpi">
+              <span class="kpi-v">{p.data.kpi.valeur}</span>
+              <span class="kpi-l">{p.data.kpi.libelleCourt ?? p.data.kpi.libelle}</span>
+              <span class="kpi-cta">
+                Étude de cas <span class="arr" aria-hidden="true">→</span>
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+
+    <section class="short" data-short data-cats="tous b2b" data-reveal>
+      <h2 class="label">(En bref)</h2>
+      <div class="short-row">
+        <div class="short-name">
+          <p class="short-title">{projetsPage.enBref.nom}</p>
+          <p class="short-meta">{projetsPage.enBref.meta}</p>
+        </div>
+        <p class="short-text">{projetsPage.enBref.texte}</p>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .page {
+    padding-bottom: 128px;
+  }
+  .intro {
+    padding: clamp(56px, 8vw, 88px) 0 48px;
+  }
+  .title {
+    margin-top: 24px;
+    font-size: clamp(48px, 7vw, 112px);
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    font-weight: 500;
+  }
+  .text {
+    margin-top: 32px;
+    max-width: 620px;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 20px 0;
+    border-block: 1px solid var(--line);
+    margin-bottom: 48px;
+  }
+  .chip {
+    font: inherit;
+    font-size: 15px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--text);
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+  }
+  .chip:hover {
+    border-color: var(--text);
+  }
+  .chip[aria-pressed='true'] {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+  }
+  .chip-n {
+    font-family: var(--mono);
+    font-size: 12px;
+    opacity: 0.7;
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(24px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr));
+    gap: 56px 32px;
+  }
+  .grid-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    text-decoration: none;
+    color: var(--text);
+    animation: pop 0.6s var(--d, 0s) var(--ease-out) both;
+  }
+  .grid-card:hover {
+    color: var(--text);
+  }
+  .grid-card[hidden] {
+    display: none;
+  }
+  .vis {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .vis :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease-out);
+  }
+  .grid-card:hover .vis :global(img) {
+    transform: scale(1.03) rotate(-0.5deg);
+  }
+  .status {
+    position: absolute;
+    right: 14px;
+    top: 12px;
+    font-size: 12px;
+    background: var(--bg);
+    color: var(--text);
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+  .status--live {
+    background: var(--accent);
+    color: #fff;
+  }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--grey);
+  }
+  .card-title {
+    font-size: clamp(24px, 2.4vw, 30px);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    font-weight: 500;
+  }
+  .kpi {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .kpi-v {
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .kpi-l {
+    font-size: 15px;
+    color: var(--grey);
+    flex: 1;
+  }
+  .kpi-cta {
+    font-weight: 500;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .grid-card:hover .kpi-cta {
+    color: var(--accent);
+  }
+
+  .short {
+    margin-top: 96px;
+  }
+  .short[hidden] {
+    display: none;
+  }
+  .short > .label {
+    margin-bottom: 24px;
+    font-weight: 400;
+  }
+  .short-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 48px;
+    padding: 32px 0;
+    border-top: 1px solid var(--text);
+    border-bottom: 1px solid var(--line);
+  }
+  .short-name {
+    flex: 0 1 260px;
+  }
+  .short-title {
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .short-meta {
+    margin-top: 6px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--grey);
+  }
+  .short-text {
+    flex: 1 1 520px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+</style>

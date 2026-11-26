@@ -1,0 +1,353 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
+  return projets.map((projet, i) => ({
+    params: { slug: projet.id },
+    props: { projet, suivant: projets[(i + 1) % projets.length] },
+  }));
+}
+
+interface Props {
+  projet: CollectionEntry<'projets'>;
+  suivant: CollectionEntry<'projets'>;
+}
+const { projet, suivant } = Astro.props;
+const d = projet.data;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<Base titre={d.seo.titre} description={d.seo.description} etudeDeCas type="article">
+  <main class="container">
+    <section class="intro">
+      <p class="label">(Étude de cas · {pad(d.ordre)})</p>
+      <h1 class="title">
+        <span class="ln"><span style="--i:0">{d.titreGeant}</span></span>
+        {
+          d.sousTitreGeant && (
+            <span class="ln subtitle">
+              <span style="--i:1">{d.sousTitreGeant}</span>
+            </span>
+          )
+        }
+      </h1>
+      <div class="intro-row">
+        <p class="pitch">{d.intro}</p>
+        <ul class="tags" aria-label="Mots-clés">
+          {d.tags.map((t) => <li class="tag">{t}</li>)}
+          <li class="tag tag--status">{d.statut}</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="cover" style={`background:${d.couleur}`}>
+      <Image
+        src={d.couverture}
+        alt={d.altCouverture}
+        widths={[640, 960, 1280, 1920, 2560]}
+        sizes="(max-width: 1280px) 94vw, 1168px"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+
+    <dl class="meta">
+      {
+        d.metadonnees.map((m) => (
+          <div class="meta-item">
+            <dt class="label">{m.k}</dt>
+            <dd>{m.v}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <section class="kpis" aria-label="Chiffres clés" data-reveal>
+      {
+        d.chiffres.map((k) => (
+          <div class="kpi">
+            <p class="kpi-v">{k.v}</p>
+            <p class="kpi-l">{k.l}</p>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="block" data-reveal>
+      <h2 class="label block-label">(Mon rôle)</h2>
+      <ul class="role">
+        {d.role.map((r) => <li>{r}</li>)}
+      </ul>
+    </section>
+
+    {
+      d.sections.map((s, i) => (
+        <section class="block section" data-reveal>
+          <div class="block-label">
+            <p class="num">{pad(i + 1)}</p>
+            <p class="label">{s.label}</p>
+          </div>
+          <div class="block-body">
+            <h2 class="section-title">{s.titre}</h2>
+            <p class="section-text">{s.texte}</p>
+            {s.cartes.length > 0 && (
+              <div class="cards">
+                {s.cartes.map((c) => (
+                  <div class="mini-card">
+                    <h3 class="mini-t">{c.t}</h3>
+                    <p class="mini-d">{c.d}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+            {s.citation && (
+              <blockquote class="quote">
+                <p>« {s.citation} »</p>
+              </blockquote>
+            )}
+          </div>
+          {s.image && (
+            <figure class="section-image" data-parallax>
+              <Image
+                src={s.image}
+                alt={s.altImage ?? ''}
+                widths={[640, 960, 1280, 1920, 2560]}
+                sizes="(max-width: 1280px) 94vw, 1168px"
+              />
+            </figure>
+          )}
+        </section>
+      ))
+    }
+  </main>
+
+  <a href={`/projets/${suivant.id}`} class="next">
+    <div class="container next-inner">
+      <p class="label">(Projet suivant · {pad(suivant.data.ordre)})</p>
+      <p class="next-big">
+        {suivant.data.nom} <span class="arr" aria-hidden="true">→</span>
+      </p>
+      <p class="next-sub">{suivant.data.accroche}</p>
+    </div>
+  </a>
+</Base>
+
+<style>
+  .intro {
+    padding: clamp(56px, 7vw, 80px) 0 48px;
+  }
+  .title {
+    margin-top: 24px;
+    font-size: clamp(56px, 10vw, 168px);
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+    font-weight: 500;
+  }
+  .subtitle {
+    margin-top: 0.1em;
+    font-size: 0.42em;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--grey);
+  }
+  .intro-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    margin-top: 40px;
+  }
+  .pitch {
+    max-width: 680px;
+    font-size: clamp(21px, 2vw, 28px);
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+  }
+
+  .cover {
+    border-radius: var(--radius);
+    overflow: hidden;
+    aspect-ratio: 2 / 1;
+    animation: reveal-down 1.3s 0.3s var(--ease-io) both;
+  }
+  .cover :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    margin: 56px 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .meta-item {
+    padding: 20px 20px 20px 0;
+  }
+  .meta .label {
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+  .meta dd {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  .kpis {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 24px;
+    margin-top: 24px;
+    padding: clamp(28px, 4vw, 40px);
+    background: var(--text);
+    color: var(--bg);
+    border-radius: var(--radius);
+  }
+  .kpi {
+    flex: 1 1 220px;
+  }
+  .kpi-v {
+    font-size: clamp(52px, 6vw, 88px);
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    font-weight: 500;
+    color: var(--accent-dark-2);
+  }
+  .kpi-l {
+    margin-top: 12px;
+    font-size: 16px;
+    color: #cfccc5;
+    max-width: 260px;
+  }
+
+  .block {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 48px;
+    padding-top: clamp(64px, 8vw, 96px);
+  }
+  .block-label {
+    flex: 0 1 240px;
+  }
+  h2.block-label {
+    font-weight: 400;
+  }
+  .num {
+    margin-bottom: 8px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+  }
+  .role {
+    flex: 1 1 560px;
+    list-style: none;
+    padding: 0;
+    font-size: clamp(18px, 1.6vw, 20px);
+    line-height: 1.5;
+  }
+  .role li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .block-body {
+    flex: 1 1 560px;
+    min-width: 0;
+  }
+  .section-title {
+    margin-bottom: 24px;
+    font-size: clamp(28px, 3vw, 44px);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+  }
+  .section-text {
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--text-2);
+    max-width: 720px;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .mini-card {
+    background: var(--card);
+    border: 1px solid var(--card-line);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+  .mini-t {
+    margin-bottom: 10px;
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 1.3;
+  }
+  .mini-d {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--text-2);
+  }
+  .quote {
+    margin: 40px 0 0;
+    font-size: clamp(24px, 2.6vw, 36px);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+    max-width: 760px;
+  }
+  .section-image {
+    flex: 1 1 100%;
+    margin-top: 16px;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .next {
+    display: block;
+    margin-top: 128px;
+    text-decoration: none;
+    color: var(--text);
+    border-top: 1px solid var(--line);
+  }
+  .next-inner {
+    padding-top: 56px;
+    padding-bottom: 80px;
+  }
+  .next-big {
+    margin-top: 16px;
+    font-size: clamp(52px, 11vw, 180px);
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+    font-weight: 500;
+    transition:
+      letter-spacing 0.6s var(--ease-out),
+      color 0.3s;
+  }
+  .next:hover .next-big {
+    letter-spacing: -0.02em;
+    color: var(--accent);
+  }
+  .next:hover .arr {
+    transform: translateX(12px);
+  }
+  .next-sub {
+    margin-top: 24px;
+    font-size: 19px;
+    color: var(--text-2);
+  }
+</style>

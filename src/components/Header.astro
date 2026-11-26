@@ -1,0 +1,124 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  etudeDeCas?: boolean;
+}
+const { etudeDeCas = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const actif = (href: string) => (path === href ? 'page' : undefined);
+---
+
+<header class="header">
+  {etudeDeCas && <div class="progress" data-progress aria-hidden="true"></div>}
+  <nav class="container nav" aria-label="Navigation principale">
+    <a href="/" class="logo">Harry Gozo</a>
+    {
+      etudeDeCas ? (
+        <div class="links">
+          <a href="/projets" class="link">
+            ← <span class="hide-xs">Tous les </span>projets
+          </a>
+          <a href="#contact" class="btn btn--dark">
+            Parlons-en
+          </a>
+        </div>
+      ) : (
+        <div class="links">
+          <a href="/projets" class="link" aria-current={actif('/projets')}>
+            Projets
+          </a>
+          <a href="/#methode" class="link hide-sm">
+            Méthode
+          </a>
+          <a href="/a-propos" class="link" aria-current={actif('/a-propos')}>
+            À propos
+          </a>
+          <a href={site.cv} class="link hide-sm" download>
+            CV
+          </a>
+          <a href="#contact" class="btn btn--dark">
+            Parlons-en <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      )
+    }
+  </nav>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgb(244 243 239 / 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    view-transition-name: header;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 14px;
+  }
+  .logo {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+  }
+  .links {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2.4vw, 28px);
+    font-size: 15px;
+  }
+  .link {
+    text-decoration: none;
+  }
+  @media (max-width: 400px) {
+    .hide-xs {
+      display: none;
+    }
+  }
+  .link[aria-current='page'] {
+    color: var(--accent);
+  }
+  .progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--accent);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+  }
+  .logo,
+  .link,
+  .btn {
+    white-space: nowrap;
+  }
+  @media (max-width: 640px) {
+    .hide-sm {
+      display: none;
+    }
+    .links {
+      gap: 14px;
+    }
+    .btn .arr {
+      display: none;
+    }
+  }
+  @media (max-width: 370px) {
+    .logo {
+      font-size: 15px;
+    }
+    .links {
+      font-size: 14px;
+    }
+  }
+</style>
