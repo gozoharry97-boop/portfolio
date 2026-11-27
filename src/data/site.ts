@@ -5,8 +5,8 @@ export const site = {
   nom: 'Harry Gozo',
   url: 'https://harrygozo.pages.dev', // ← à remplacer par ton nom de domaine (aussi dans astro.config.mjs)
   email: 'gozoharry97@gmail.com',
-  linkedin: 'https://www.linkedin.com/', // ← À COMPLÉTER : l'URL exacte de ton profil
-  cv: '/cv-harry-gozo.pdf', // ← déposer le fichier dans public/cv-harry-gozo.pdf
+  linkedin: 'https://www.linkedin.com/in/harry-gozo/',
+  cv: '/cv-harry-gozo.pdf', // ← pour changer de CV, remplacer public/cv-harry-gozo.pdf (même nom)
   statut: 'DISPONIBLE POUR UN CDI · PARIS / HYBRIDE',
 };
 

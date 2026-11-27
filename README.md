@@ -26,8 +26,8 @@ Les fichiers `.md` des études de cas sont en YAML : garde l'indentation et mets
 
 ## Avant la mise en ligne
 
-1. **CV** : déposer le PDF dans `public/cv-harry-gozo.pdf`.
-2. **LinkedIn** : coller l'URL exacte du profil dans `src/data/site.ts`.
+1. **CV** : en ligne (`public/cv-harry-gozo.pdf`). Pour le mettre à jour, remplacer ce fichier en gardant le même nom.
+2. **LinkedIn** : branché (`src/data/site.ts`).
 3. **Nom de domaine (plus tard, facultatif)** : le site est en ligne sur `https://harrygozo.pages.dev`. Si tu achètes un domaine, remplace cette adresse dans `astro.config.mjs`, `src/data/site.ts` et `public/robots.txt`, puis ajoute le domaine dans Cloudflare (projet → Custom domains).
 4. **PolarConnect** : corriger « Urus maritimus », « Anomyme » et les placeholders à 0 dans Figma, puis réexporter `polar-*.webp`.
 
