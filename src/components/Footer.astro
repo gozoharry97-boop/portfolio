@@ -11,9 +11,29 @@ import { site } from '../data/site';
     <div class="row">
       <p class="text">
         Je suis en recherche et ouvert à tout projet ou offre en Product Design, idéalement sur un produit SaaS ou à
-        fort enjeu d'usage.
+        fort enjeu d'usage. Écrivez-moi ici, le message arrive directement dans ma boîte.
       </p>
-      <a href={`mailto:${site.email}`} class="cta">Parlons-en <span class="arr" aria-hidden="true">→</span></a>
+      <form class="form" data-contact data-cle={site.formulaireCle} data-email={site.email} novalidate>
+        <input type="hidden" name="subject" value="Nouveau message depuis le portfolio" />
+        <input type="hidden" name="from_name" value="Portfolio Harry Gozo" />
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="field">
+          <label for="c-nom">Nom</label>
+          <input id="c-nom" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="c-email">Email</label>
+          <input id="c-email" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="field field--full">
+          <label for="c-msg">Message</label>
+          <textarea id="c-msg" name="message" rows="4" required placeholder="Un poste, un projet, une question…"></textarea>
+        </div>
+        <div class="send">
+          <button type="submit" class="cta">Envoyer <span class="arr" aria-hidden="true">→</span></button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
     </div>
     <div class="bottom">
       <div class="contacts">
@@ -31,6 +51,55 @@ import { site } from '../data/site';
     </div>
   </div>
 </footer>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact]');
+  if (form) {
+    const statut = form.querySelector<HTMLParagraphElement>('.form-status')!;
+    const bouton = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const dire = (txt: string, type = '') => {
+      statut.textContent = txt;
+      statut.className = 'form-status ' + type;
+    };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const champs = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')];
+      let premierVide: HTMLElement | null = null;
+      champs.forEach((c) => {
+        const ok = c.checkValidity() && c.value.trim() !== '';
+        c.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        if (!ok && !premierVide) premierVide = c;
+      });
+      if (premierVide) {
+        dire('Merci de remplir les trois champs (avec un email valide).', 'err');
+        (premierVide as HTMLElement).focus();
+        return;
+      }
+      const data = new FormData(form);
+      const cle = form.dataset.cle;
+      if (!cle) {
+        // Pas encore de clé : on ouvre la messagerie du visiteur avec le message prérempli
+        const corps = `${data.get('message')}\n\n${data.get('name')} · ${data.get('email')}`;
+        window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Contact depuis le portfolio')}&body=${encodeURIComponent(corps)}`;
+        return;
+      }
+      data.append('access_key', cle);
+      bouton.disabled = true;
+      dire('Envoi en cours…');
+      try {
+        const rep = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
+        const json = await rep.json();
+        if (!rep.ok || !json.success) throw new Error(json.message);
+        form.reset();
+        dire('Merci, votre message est bien parti. Je vous réponds vite.', 'ok');
+      } catch {
+        dire(`L'envoi n'a pas marché. Écrivez-moi directement : ${form.dataset.email}`, 'err');
+      } finally {
+        bouton.disabled = false;
+      }
+    });
+  }
+</script>
 
 <style>
   .footer {
@@ -64,12 +133,95 @@ import { site } from '../data/site';
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: flex-end;
-    gap: 32px;
+    align-items: flex-start;
+    gap: 40px 64px;
     margin-top: 48px;
   }
+  .form {
+    flex: 1 1 460px;
+    max-width: 640px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .field--full,
+  .send {
+    grid-column: 1 / -1;
+  }
+  .field label {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #a9a69f;
+  }
+  .field input,
+  .field textarea {
+    font: inherit;
+    font-size: 17px;
+    color: var(--bg);
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #4a4844;
+    border-radius: 0;
+    padding: 10px 0;
+    resize: vertical;
+    transition: border-color 0.25s;
+  }
+  .field textarea::placeholder {
+    color: #6b6862;
+  }
+  .field input:focus,
+  .field textarea:focus {
+    outline: none;
+    border-bottom-color: var(--accent-dark-2);
+  }
+  .field [aria-invalid='true'] {
+    border-bottom-color: #ff8a7a;
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+  }
+  .send {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+    margin-top: 8px;
+  }
+  .cta {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .cta[disabled] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .form-status {
+    font-size: 15px;
+    color: #cfccc5;
+  }
+  .form-status.ok {
+    color: var(--accent-dark-2);
+  }
+  .form-status.err {
+    color: #ff8a7a;
+  }
+  @media (max-width: 560px) {
+    .form {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
   .text {
-    max-width: 520px;
+    flex: 1 1 320px;
+    max-width: 460px;
     font-size: 19px;
     line-height: 1.55;
     color: #cfccc5;

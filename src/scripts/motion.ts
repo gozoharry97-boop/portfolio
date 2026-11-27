@@ -69,7 +69,10 @@ function scroll() {
   ScrollTrigger.batch(reveals, {
     start: 'top 88%',
     once: true,
-    onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.08 }),
+    onEnter: (els) => {
+      els.forEach((el) => el.classList.add('is-in'));
+      gsap.to(els, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.08 });
+    },
   });
 
   // Barre de progression de lecture (études de cas)

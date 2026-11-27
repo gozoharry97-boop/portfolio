@@ -109,6 +109,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
                   sizes="(max-width: 1000px) 92vw, 720px"
                 />
               )}
+              {p.data.reperes.length > 0 && (
+                <ul class="reperes" aria-label="Ce que montre l'image">
+                  {p.data.reperes.map((r, i) => (
+                    <li class={r.x > 55 ? 'repere repere--g' : 'repere'} style={`left:${r.x}%;top:${r.y}%;--d:${i}`}>
+                      <span class="repere-dot" aria-hidden="true" />
+                      <span class="repere-t">{r.t}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </div>
           <div class="home-card-body">
@@ -341,17 +351,98 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .more-dark {
     font-size: 15px;
   }
+  /* Chaque projet est un panneau à part : fond gris très clair, coins arrondis,
+     et un vrai espace entre deux projets pour qu'on voie où l'un finit. */
   .home-card {
     display: flex;
     flex-wrap: wrap;
     gap: 48px;
     text-decoration: none;
     color: var(--text);
-    padding: 40px 0;
-    border-top: 1px solid var(--line);
+    padding: clamp(20px, 3.2vw, 44px);
+    background: #eceae4;
+    border-radius: 20px;
+    transition: background-color 0.4s var(--ease-out);
+  }
+  .home-card + .home-card {
+    margin-top: clamp(20px, 2.4vw, 32px);
+  }
+  .home-card:hover {
+    background: #e7e4dd;
   }
   .home-card:hover {
     color: var(--text);
+  }
+  /* Repères sur la vignette : ce que l'image montre, lisible en 2 secondes */
+  .vis {
+    position: relative;
+  }
+  .reperes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .repere {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    opacity: 0;
+    translate: 0 6px;
+    transition: opacity 0.5s var(--ease-out), translate 0.5s var(--ease-out);
+    transition-delay: calc(0.25s + var(--d) * 0.12s);
+  }
+  /* Repère à droite de l'image : l'étiquette part vers la gauche pour ne pas être coupée */
+  .repere--g {
+    flex-direction: row-reverse;
+    transform: translate(-100%, -50%);
+  }
+  .home-card.is-in .repere,
+  .home-card:hover .repere {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .repere-dot {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgb(255 255 255 / 0.85);
+  }
+  .repere-t {
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--text);
+    padding: 7px 10px;
+    border-radius: 999px;
+  }
+  @media (max-width: 560px) {
+    .repere-t {
+      font-size: 10px;
+      padding: 5px 8px;
+    }
+    .repere-dot {
+      width: 9px;
+      height: 9px;
+      box-shadow: 0 0 0 3px rgb(255 255 255 / 0.85);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .repere {
+      opacity: 1;
+      translate: none;
+      transition: none;
+    }
   }
   .home-card-vis {
     flex: 1 1 560px;

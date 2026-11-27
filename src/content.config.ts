@@ -30,6 +30,8 @@ const projets = defineCollection({
       vignetteHome: image().optional(),
       vignetteProjets: image(),
       altVignette: z.string(),
+      // Repères affichés sur la vignette de la Home : texte court + position en % (x depuis la gauche, y depuis le haut)
+      reperes: z.array(z.object({ t: z.string(), x: z.number(), y: z.number() })).default([]),
 
       // --- Page étude de cas ---
       titreGeant: z.string(),

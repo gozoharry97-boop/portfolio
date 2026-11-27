@@ -19,6 +19,10 @@ couleur: "#E8E3D8"
 vignetteHome: ../../assets/projets/unitoit-thumb-home.webp
 vignetteProjets: ../../assets/projets/unitoit-thumb-projets.webp
 altVignette: "Unitoit : écran du dossier locataire et écran du score de compatibilité à 87 % avec ses raisons"
+reperes:
+  - { t: "Dossier en 4 étapes", x: 29, y: 47 }
+  - { t: "Score expliqué", x: 55, y: 24 }
+  - { t: "Critères détaillés", x: 70, y: 70 }
 
 titreGeant: Unitoit
 intro: "Remplacer la candidature locative à l'aveugle par un score de compatibilité expliqué, pour que les étudiants comprennent leurs chances et que les bailleurs reçoivent des dossiers fiables."

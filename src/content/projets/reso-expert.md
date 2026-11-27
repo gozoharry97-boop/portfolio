@@ -20,6 +20,10 @@ couleur: "#E3E1F7"
 vignetteHome: ../../assets/projets/reso-thumb-home.webp
 vignetteProjets: ../../assets/projets/reso-thumb-projets.webp
 altVignette: "RESO Expert : liste des demandes de l'espace Client, sur desktop et sur mobile"
+reperes:
+  - { t: "Liste des demandes", x: 22, y: 22 }
+  - { t: "Statuts lisibles", x: 34, y: 52 }
+  - { t: "Version mobile", x: 86, y: 91 }
 
 titreGeant: RESO Expert
 intro: "Remplacer l'email par un espace d'expertise sécurisé, où clients et experts vérifient ensemble l'authenticité de documents d'identité."

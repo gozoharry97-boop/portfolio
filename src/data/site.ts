@@ -6,6 +6,9 @@ export const site = {
   url: 'https://harrygozo.pages.dev', // ← à remplacer par ton nom de domaine (aussi dans astro.config.mjs)
   email: 'gozoharry97@gmail.com',
   linkedin: 'https://www.linkedin.com/in/harry-gozo/',
+  // Clé Web3Forms (gratuite) : les messages du formulaire de contact arrivent dans la boîte de l'email ci-dessus.
+  // Tant qu'elle est vide, le bouton « Envoyer » ouvre la messagerie du visiteur avec le message prérempli.
+  formulaireCle: '',
   cv: '/cv-harry-gozo.pdf', // ← pour changer de CV, remplacer public/cv-harry-gozo.pdf (même nom)
   statut: 'DISPONIBLE · PARIS / HYBRIDE',
   instagram: 'https://www.instagram.com/harry_2court/',

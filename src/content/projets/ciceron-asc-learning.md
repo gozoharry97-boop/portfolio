@@ -20,6 +20,10 @@ couleur: "#F2E6DC"
 vignetteHome: ../../assets/projets/asc-thumb-home.webp
 vignetteProjets: ../../assets/projets/asc-thumb-projets.webp
 altVignette: "ASC Learning : pages d'accueil et des formations, avec Cicéron, la taupe enquêtrice"
+reperes:
+  - { t: "Plateforme web", x: 10, y: 19 }
+  - { t: "Formations par handicap", x: 34, y: 66 }
+  - { t: "Mascotte Cicéron", x: 88, y: 92 }
 
 titreGeant: Cicéron
 sousTitreGeant: "· ASC Learning"
