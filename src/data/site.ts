@@ -3,7 +3,7 @@
  */
 export const site = {
   nom: 'Harry Gozo',
-  url: 'https://harrygozo.fr', // ← à remplacer par ton nom de domaine (aussi dans astro.config.mjs)
+  url: 'https://harrygozo.pages.dev', // ← à remplacer par ton nom de domaine (aussi dans astro.config.mjs)
   email: 'gozoharry97@gmail.com',
   linkedin: 'https://www.linkedin.com/', // ← À COMPLÉTER : l'URL exacte de ton profil
   cv: '/cv-harry-gozo.pdf', // ← déposer le fichier dans public/cv-harry-gozo.pdf

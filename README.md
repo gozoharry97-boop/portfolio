@@ -28,16 +28,16 @@ Les fichiers `.md` des études de cas sont en YAML : garde l'indentation et mets
 
 1. **CV** : déposer le PDF dans `public/cv-harry-gozo.pdf`.
 2. **LinkedIn** : coller l'URL exacte du profil dans `src/data/site.ts`.
-3. **Nom de domaine** : remplacer `https://harrygozo.fr` dans `astro.config.mjs`, `src/data/site.ts` et `public/robots.txt`.
+3. **Nom de domaine (plus tard, facultatif)** : le site est en ligne sur `https://harrygozo.pages.dev`. Si tu achètes un domaine, remplace cette adresse dans `astro.config.mjs`, `src/data/site.ts` et `public/robots.txt`, puis ajoute le domaine dans Cloudflare (projet → Custom domains).
 4. **PolarConnect** : corriger « Urus maritimus », « Anomyme » et les placeholders à 0 dans Figma, puis réexporter `polar-*.webp`.
 
-## Mettre en ligne (gratuit)
+## Hébergement (gratuit)
 
-1. Créer un dépôt GitHub et y pousser ce dossier.
-2. Sur [Netlify](https://app.netlify.com) ou [Vercel](https://vercel.com) : « Import project » → choisir le dépôt. Astro est détecté tout seul (build : `npm run build`, dossier : `dist`).
-3. Brancher le nom de domaine dans les réglages du site.
+- Code : https://github.com/gozoharry97-boop/portfolio
+- Site : https://harrygozo.pages.dev (Cloudflare Pages, offre gratuite)
+- Build : `npm run build`, dossier `dist`, Node 22 (fichier `.node-version`).
 
-Chaque modification poussée sur GitHub met le site à jour automatiquement.
+Chaque modification envoyée sur la branche `main` de GitHub republie le site automatiquement en une minute environ. Pour un petit changement de texte, tu peux même éditer le fichier directement sur github.com (icône crayon), puis « Commit changes ».
 
 ## Animations
 

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://harrygozo.fr/sitemap-index.xml
+Sitemap: https://harrygozo.pages.dev/sitemap-index.xml
