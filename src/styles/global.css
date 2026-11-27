@@ -316,3 +316,105 @@ a:hover .arr,
     navigation: none;
   }
 }
+
+/* ==========================================================================
+   Bouton « à coins » (maquette du 27/11) : cadre fin + 4 croix aux angles
+   qui s'écartent au survol de la carte parente (.card) ou du bouton lui-même
+   ========================================================================== */
+.cta-k {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  padding: 16px 24px;
+  border: 1px solid rgb(14 14 14 / 0.22);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    border-color 0.3s,
+    color 0.3s;
+  --k: var(--text);
+  --k-hover: var(--accent);
+}
+.cta-k .k {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  transition: transform 0.35s var(--ease-out);
+}
+.cta-k .k::before,
+.cta-k .k::after {
+  content: '';
+  position: absolute;
+  background: var(--k);
+  transition: background 0.3s;
+}
+.cta-k .k::before {
+  left: 4px;
+  top: 0;
+  width: 1px;
+  height: 9px;
+}
+.cta-k .k::after {
+  left: 0;
+  top: 4px;
+  width: 9px;
+  height: 1px;
+}
+.cta-k .tl { left: -5px; top: -5px; }
+.cta-k .tr { right: -5px; top: -5px; }
+.cta-k .bl { left: -5px; bottom: -5px; }
+.cta-k .br { right: -5px; bottom: -5px; }
+.card:hover .cta-k,
+.card:focus-visible .cta-k,
+a.cta-k:hover,
+a.cta-k:focus-visible {
+  border-color: var(--k-hover);
+  color: var(--k-hover);
+}
+.card:hover .cta-k .k::before,
+.card:hover .cta-k .k::after,
+.card:focus-visible .cta-k .k::before,
+.card:focus-visible .cta-k .k::after,
+a.cta-k:hover .k::before,
+a.cta-k:hover .k::after,
+a.cta-k:focus-visible .k::before,
+a.cta-k:focus-visible .k::after {
+  background: var(--k-hover);
+}
+.card:hover .cta-k .tl, a.cta-k:hover .tl { transform: translate(-4px, -4px); }
+.card:hover .cta-k .tr, a.cta-k:hover .tr { transform: translate(4px, -4px); }
+.card:hover .cta-k .bl, a.cta-k:hover .bl { transform: translate(-4px, 4px); }
+.card:hover .cta-k .br, a.cta-k:hover .br { transform: translate(4px, 4px); }
+.cta-k--dark {
+  border-color: rgb(244 243 239 / 0.35);
+  color: var(--bg);
+  --k: var(--bg);
+  --k-hover: var(--accent-dark-2);
+}
+
+.serif {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pulse-white {
+  0% {
+    box-shadow: 0 0 0 0 rgb(255 255 255 / 0.7);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgb(255 255 255 / 0);
+  }
+}

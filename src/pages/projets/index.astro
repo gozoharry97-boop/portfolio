@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { projetsPage } from '../../data/site';
+import CtaCoins from '../../components/CtaCoins.astro';
 
 const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -72,10 +73,8 @@ const filtres = [
             <div class="kpi">
               <span class="kpi-v">{p.data.kpi.valeur}</span>
               <span class="kpi-l">{p.data.kpi.libelleCourt ?? p.data.kpi.libelle}</span>
-              <span class="kpi-cta">
-                Étude de cas <span class="arr" aria-hidden="true">→</span>
-              </span>
             </div>
+            <CtaCoins>Voir l'étude de cas</CtaCoins>
           </a>
         ))
       }
@@ -236,14 +235,6 @@ const filtres = [
     font-size: 15px;
     color: var(--grey);
     flex: 1;
-  }
-  .kpi-cta {
-    font-weight: 500;
-    font-size: 15px;
-    white-space: nowrap;
-  }
-  .grid-card:hover .kpi-cta {
-    color: var(--accent);
   }
 
   .short {

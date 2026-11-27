@@ -4,6 +4,8 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { home, site } from '../data/site';
 import portrait from '../assets/portrait-harry-gozo.jpg';
+import CtaCoins from '../components/CtaCoins.astro';
+import Parcours from '../components/Parcours.astro';
 
 const projets = (await getCollection('projets', (p) => p.data.surLaHome)).sort((a, b) => a.data.ordre - b.data.ordre);
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -122,9 +124,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
               <span class="kpi-v">{p.data.kpi.valeur}</span>
               <span class="kpi-l">{p.data.kpi.libelle}</span>
             </div>
-            <span class="card-cta">
-              Voir l'étude de cas <span class="arr" aria-hidden="true">→</span>
-            </span>
+            <CtaCoins>Voir l'étude de cas</CtaCoins>
           </div>
         </a>
       ))
@@ -160,6 +160,32 @@ const pad = (n: number) => String(n).padStart(2, '0');
           </div>
         ))
       }
+    </div>
+  </section>
+
+  <Parcours />
+
+  <!-- HORS-CHAMP (aperçu) -->
+  <section class="container section-hc" aria-labelledby="hc-titre">
+    <div class="hc-head" data-reveal>
+      <h2 id="hc-titre" class="label hc-label">(Hors-champ · En dehors du product design)</h2>
+      <a href="/hors-champ" class="hc-all">Tout voir</a>
+    </div>
+    <div class="hc-doors">
+      <a href="/hors-champ#lab" class="hc-door hc-door--lab" data-reveal>
+        <span class="hc-k">01 / LAB</span>
+        <span>
+          <span class="hc-big">Lab <span aria-hidden="true">↗</span></span>
+          <span class="hc-sub">Apps codées avec l'IA, à tester</span>
+        </span>
+      </a>
+      <a href="/hors-champ#photo" class="hc-door hc-door--photo" data-reveal>
+        <span class="hc-k">02 / PHOTO</span>
+        <span>
+          <span class="hc-big serif">Photo <span aria-hidden="true">↗</span></span>
+          <span class="hc-sub">6 séries pour des marques et des événements</span>
+        </span>
+      </a>
     </div>
   </section>
 </Base>
@@ -390,13 +416,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
     font-size: 15px;
     color: var(--grey);
   }
-  .card-cta {
-    font-weight: 500;
-    font-size: 16px;
-  }
-  .home-card:hover .card-cta {
-    color: var(--accent);
-  }
 
   /* Méthode */
   .section-methode {
@@ -438,7 +457,101 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   /* Repères */
   .section-reperes {
+    padding-bottom: 16px;
+  }
+
+  /* Hors-champ (aperçu) */
+  .section-hc {
     padding-bottom: 112px;
+  }
+  .hc-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .hc-label {
+    font-weight: 400;
+  }
+  .hc-all {
+    font-size: 15px;
+    color: var(--grey);
+  }
+  .hc-doors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .hc-door {
+    flex: 1 1 420px;
+    min-height: 200px;
+    padding: 28px;
+    border-radius: 12px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.6s var(--ease-out);
+  }
+  .hc-door:hover {
+    transform: translateY(-8px);
+  }
+  .hc-door--lab {
+    background-color: var(--text);
+    color: var(--bg);
+    background-image:
+      linear-gradient(rgb(244 243 239 / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(244 243 239 / 0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .hc-door--lab:hover {
+    color: var(--bg);
+  }
+  .hc-door--photo {
+    background: #e7e2d8;
+    color: var(--text);
+  }
+  .hc-door--photo:hover {
+    color: var(--text);
+  }
+  .hc-k {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+  }
+  .hc-door--lab .hc-k {
+    color: var(--accent-dark-2);
+  }
+  .hc-door--photo .hc-k {
+    color: var(--grey);
+  }
+  .hc-big {
+    display: block;
+    font-size: 48px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+  .hc-big.serif {
+    font-style: italic;
+    font-weight: 400;
+    font-size: 56px;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+  }
+  .hc-sub {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+  .hc-door--lab .hc-sub {
+    color: #cfccc5;
+  }
+  .hc-door--photo .hc-sub {
+    color: var(--text-2);
   }
   .section-reperes > .label {
     margin-bottom: 40px;

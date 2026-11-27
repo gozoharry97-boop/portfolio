@@ -21,6 +21,8 @@ npm run build    # génère le site final dans dist/
 | E-mail, LinkedIn, lien du CV, textes de l'accueil et de l'À propos | `src/data/site.ts` |
 | Une image de projet | remplacer le fichier dans `src/assets/projets/` (même nom) |
 | Les couleurs, la typo | `src/styles/global.css` (bloc `:root` en haut) |
+| Expérience et compétences (bloc « Disponible », Accueil + À propos) | `parcours` dans `src/data/site.ts` |
+| Page Hors-champ : apps du Lab, séries photo | `horsChamp` dans `src/data/site.ts` ; photos dans `src/assets/photo/`, écrans dans `src/assets/lab/` |
 
 Les fichiers `.md` des études de cas sont en YAML : garde l'indentation et mets les textes entre guillemets droits `"…"`. Si tu fais une faute de structure, `npm run dev` te dira à quelle ligne.
 

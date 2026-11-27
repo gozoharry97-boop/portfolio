@@ -91,15 +91,15 @@ function scroll() {
     );
   });
 
-  // Ligne de la timeline (À propos) qui se dessine
-  const timeline = document.querySelector('[data-timeline]');
-  const line = document.querySelector('[data-timeline-line]');
-  if (timeline && line) {
+  // Rail de la section Parcours qui se remplit pendant la lecture
+  const rail = document.querySelector('[data-rail]');
+  const fill = document.querySelector('[data-rail-fill]');
+  if (rail && fill) {
     gsap.fromTo(
-      line,
+      fill,
       { scaleY: 0 },
-      { scaleY: 1, ease: 'none', scrollTrigger: { trigger: timeline, start: 'top 75%', end: 'bottom 60%', scrub: 0.3 } },
-    );
+      { scaleY: 1, ease: 'none', scrollTrigger: { trigger: rail, start: 'top 70%', end: 'bottom 60%', scrub: 0.3 } },
+    )
   }
 
   // Recalcul une fois les images chargées

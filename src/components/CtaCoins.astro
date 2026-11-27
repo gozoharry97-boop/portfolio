@@ -1,0 +1,23 @@
+---
+/** Bouton à coins. Sans href, c'est un simple <span> (dans une carte cliquable). */
+interface Props {
+  href?: string;
+  sombre?: boolean;
+  externe?: boolean;
+}
+const { href, sombre = false, externe = false } = Astro.props;
+const cls = sombre ? 'cta-k cta-k--dark' : 'cta-k';
+const Tag = href ? 'a' : 'span';
+---
+
+<Tag
+  class={cls}
+  href={href}
+  target={externe ? '_blank' : undefined}
+  rel={externe ? 'noopener' : undefined}
+>
+  <span class="k tl" aria-hidden="true"></span><span class="k tr" aria-hidden="true"></span><span
+    class="k bl"
+    aria-hidden="true"></span><span class="k br" aria-hidden="true"></span><slot />
+  {externe && <span class="sr-only">(nouvel onglet)</span>}
+</Tag>

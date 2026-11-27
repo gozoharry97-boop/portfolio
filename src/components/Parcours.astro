@@ -1,0 +1,327 @@
+---
+/** Bloc « Disponible » + Expérience / Compétences, partagé par l'Accueil et l'À propos. */
+import { parcours, site } from '../data/site';
+const { disponible, experiences, competences } = parcours;
+---
+
+<section id="parcours" class="container parcours" aria-labelledby="dispo-titre">
+  <div class="dispo" data-reveal>
+    <div class="dispo-text">
+      <p class="dispo-label"><span class="dot-white" aria-hidden="true"></span>{disponible.label}</p>
+      <h2 id="dispo-titre" class="dispo-titre">{disponible.titre}</h2>
+      <p class="dispo-p">{disponible.texte}</p>
+      <div class="dispo-ctas">
+        <a href={`mailto:${site.email}`} class="btn-white">Parlons-en</a>
+        <a href={site.cv} class="btn-ghost" download>Télécharger mon CV</a>
+      </div>
+    </div>
+    <div class="ring" aria-hidden="true">
+      <svg class="ring-svg" viewBox="0 0 200 200">
+        <defs><path id="pv-ring" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"></path></defs>
+        <text><textPath href="#pv-ring">{disponible.anneau}</textPath></text>
+      </svg>
+      <div class="ring-center">
+        <span class="ring-big">Dispo</span>
+        <span class="ring-small">MAINTENANT</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cols" data-rail>
+    <div class="rail" aria-hidden="true">
+      <div class="rail-inner">
+        <div class="rail-line"></div>
+        <div class="rail-fill" data-rail-fill></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="col">
+        <h2 class="col-title" data-reveal>Expérience</h2>
+        <ol class="list">
+          {
+            experiences.map((j) => (
+              <li class="item item--n" data-reveal>
+                <span class="item-n" aria-hidden="true">
+                  {j.n}
+                </span>
+                <p class="item-when">{j.quand}</p>
+                <h3 class="item-t">
+                  {j.role}
+                  {j.derniere && <span class="badge">DERNIÈRE MISSION</span>}
+                </h3>
+                <p class="item-d">{j.d}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <div class="col col--skills">
+        <h2 class="col-title" data-reveal>Compétences</h2>
+        <ul class="list">
+          {
+            competences.map((s) => (
+              <li class="item" data-reveal>
+                <h3 class="item-t">{s.t}</h3>
+                <p class="item-d">{s.d}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .parcours {
+    padding-top: 96px;
+    padding-bottom: 112px;
+  }
+
+  /* Bloc Disponible */
+  .dispo {
+    position: relative;
+    overflow: hidden;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 12px;
+    padding: clamp(32px, 5vw, 64px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .dispo-text {
+    flex: 1 1 520px;
+    min-width: 0;
+  }
+  .dispo-label {
+    margin-bottom: 28px;
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .dot-white {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fff;
+    display: inline-block;
+    animation: pulse-white 1.6s ease-out infinite;
+  }
+  .dispo-titre {
+    font-size: clamp(64px, 9vw, 140px);
+    line-height: 0.9;
+    letter-spacing: -0.055em;
+    font-weight: 500;
+  }
+  .dispo-p {
+    margin-top: 24px;
+    font-size: clamp(22px, 2.2vw, 30px);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    max-width: 620px;
+  }
+  .dispo-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 36px;
+  }
+  .btn-white,
+  .btn-ghost {
+    text-decoration: none;
+    padding: 16px 26px;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 16px;
+    transition:
+      background-color 0.25s,
+      color 0.25s;
+  }
+  .btn-white {
+    background: #fff;
+    color: var(--text);
+  }
+  .btn-white:hover {
+    background: var(--text);
+    color: #fff;
+  }
+  .btn-ghost {
+    color: #fff;
+    border: 1px solid rgb(255 255 255 / 0.6);
+    padding: 15px 26px;
+  }
+  .btn-ghost:hover {
+    background: #fff;
+    color: var(--accent);
+  }
+  .dispo :focus-visible {
+    outline-color: #fff;
+  }
+  .ring {
+    flex: 0 0 auto;
+    width: clamp(180px, 20vw, 260px);
+    aspect-ratio: 1;
+    position: relative;
+  }
+  .ring-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+    animation: spin 20s linear infinite;
+    transform-origin: 50% 50%;
+  }
+  .ring-svg text {
+    font-family: var(--mono);
+    font-size: 13.4px;
+    letter-spacing: 3.2px;
+    fill: #fff;
+    text-transform: uppercase;
+  }
+  .ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .ring-big {
+    font-size: clamp(40px, 4.4vw, 60px);
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+  .ring-small {
+    margin-top: 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    opacity: 0.8;
+  }
+
+  /* Expérience / Compétences */
+  .cols {
+    display: flex;
+    gap: clamp(16px, 3vw, 40px);
+    margin-top: 96px;
+  }
+  .rail {
+    flex: 0 0 14px;
+    position: relative;
+  }
+  .rail-inner {
+    position: sticky;
+    top: 120px;
+    height: 320px;
+    width: 14px;
+    background: repeating-linear-gradient(to bottom, #cfccc5 0 1px, transparent 1px 40px) left top / 10px 100%
+      no-repeat;
+  }
+  .rail-line,
+  .rail-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+  }
+  .rail-line {
+    width: 1px;
+    background: var(--line);
+  }
+  .rail-fill {
+    width: 2px;
+    background: var(--accent);
+    transform-origin: top;
+  }
+  .grid {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 72px;
+  }
+  .col {
+    flex: 1 1 460px;
+    min-width: 0;
+  }
+  .col--skills {
+    flex-basis: 400px;
+  }
+  .col-title {
+    margin-bottom: 32px;
+    font-size: clamp(30px, 3vw, 40px);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .item {
+    position: relative;
+    padding-bottom: 28px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--line);
+  }
+  .item--n {
+    padding-right: 48px;
+  }
+  .item-n {
+    position: absolute;
+    right: 0;
+    top: 0;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: #a9a69f;
+  }
+  .item-when {
+    margin-bottom: 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .item-t {
+    margin-bottom: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    padding: 3px 9px;
+  }
+  .item-d {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-2);
+    max-width: 560px;
+  }
+  @media (max-width: 640px) {
+    .rail {
+      display: none;
+    }
+  }
+</style>

@@ -5,7 +5,7 @@ interface Props {
   etudeDeCas?: boolean;
 }
 const { etudeDeCas = false } = Astro.props;
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const path = Astro.url.pathname.replace(/(\.html)?\/?$/, '') || '/';
 const actif = (href: string) => (path === href ? 'page' : undefined);
 ---
 
@@ -28,11 +28,11 @@ const actif = (href: string) => (path === href ? 'page' : undefined);
           <a href="/projets" class="link" aria-current={actif('/projets')}>
             Projets
           </a>
-          <a href="/#methode" class="link hide-sm">
-            Méthode
-          </a>
           <a href="/a-propos" class="link" aria-current={actif('/a-propos')}>
             À propos
+          </a>
+          <a href="/hors-champ" class="link" aria-current={actif('/hors-champ')}>
+            Hors-champ
           </a>
           <a href={site.cv} class="link hide-sm" download>
             CV
@@ -110,6 +110,12 @@ const actif = (href: string) => (path === href ? 'page' : undefined);
       gap: 14px;
     }
     .btn .arr {
+      display: none;
+    }
+  }
+  /* Petit écran : le contact reste dans le bloc Disponible et le pied de page */
+  @media (max-width: 480px) {
+    .links > .btn {
       display: none;
     }
   }
