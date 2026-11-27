@@ -392,28 +392,70 @@ const pad = (n: number) => String(n).padStart(2, '0');
     gap: 8px;
     transform: translateY(-50%);
     white-space: nowrap;
-    opacity: 0;
-    translate: 0 6px;
-    transition: opacity 0.5s var(--ease-out), translate 0.5s var(--ease-out);
-    transition-delay: calc(0.25s + var(--d) * 0.12s);
+    --delai: calc(0.3s + var(--d) * 0.35s);
   }
   /* Repère à droite de l'image : l'étiquette part vers la gauche pour ne pas être coupée */
   .repere--g {
     flex-direction: row-reverse;
     transform: translate(-100%, -50%);
   }
-  .home-card.is-in .repere,
-  .home-card:hover .repere {
-    opacity: 1;
-    translate: 0 0;
-  }
+  /* 1. Le point apparaît avec un petit rebond */
   .repere-dot {
+    position: relative;
     flex: none;
     width: 12px;
     height: 12px;
     border-radius: 50%;
     background: var(--accent);
     box-shadow: 0 0 0 4px rgb(255 255 255 / 0.85);
+    scale: 0;
+    transition: scale 0.5s cubic-bezier(0.34, 1.8, 0.64, 1) var(--delai);
+  }
+  /* 3. Puis il pulse doucement, comme un point d'intérêt */
+  .repere-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    opacity: 0;
+  }
+  .home-card.is-in .repere-dot::after {
+    animation: repere-pulse 2.4s ease-out calc(var(--delai) + 0.9s) infinite;
+  }
+  @keyframes repere-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    70%,
+    100% {
+      transform: scale(3);
+      opacity: 0;
+    }
+  }
+  /* 2. L'étiquette se déroule depuis le point */
+  .repere-t {
+    clip-path: inset(0 100% 0 0 round 999px);
+    transition: clip-path 0.6s var(--ease-out) calc(var(--delai) + 0.25s);
+  }
+  .repere--g .repere-t {
+    clip-path: inset(0 0 0 100% round 999px);
+  }
+  .home-card.is-in .repere-dot,
+  .home-card:hover .repere-dot {
+    scale: 1;
+  }
+  .home-card.is-in .repere-t,
+  .home-card:hover .repere-t {
+    clip-path: inset(0 0 0 0 round 999px);
+  }
+  /* Au survol de la carte, les étiquettes se soulèvent légèrement */
+  .home-card:hover .repere {
+    translate: 0 -3px;
+  }
+  .repere {
+    transition: translate 0.4s var(--ease-out);
   }
   .repere-t {
     font-family: var(--mono);
@@ -438,10 +480,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .repere {
-      opacity: 1;
-      translate: none;
+    .repere-dot {
+      scale: 1;
       transition: none;
+    }
+    .repere-t {
+      clip-path: none;
+      transition: none;
+    }
+    .home-card.is-in .repere-dot::after {
+      animation: none;
     }
   }
   .home-card-vis {
