@@ -8,7 +8,7 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/harry-gozo/',
   // Clé Web3Forms (gratuite) : les messages du formulaire de contact arrivent dans la boîte de l'email ci-dessus.
   // Tant qu'elle est vide, le bouton « Envoyer » ouvre la messagerie du visiteur avec le message prérempli.
-  formulaireCle: '',
+  formulaireCle: '53e05e31-79e5-472a-9c34-5b2c9a7e181f',
   cv: '/cv-harry-gozo.pdf', // ← pour changer de CV, remplacer public/cv-harry-gozo.pdf (même nom)
   statut: 'DISPONIBLE · PARIS / HYBRIDE',
   instagram: 'https://www.instagram.com/harry_2court/',
