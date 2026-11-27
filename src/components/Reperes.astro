@@ -1,0 +1,24 @@
+---
+/**
+ * Repères posés sur une image de projet : un point bleu + une étiquette courte.
+ * x et y sont en % de l'image. Au-delà de x = 55, l'étiquette part vers la gauche.
+ * L'animation se lance quand l'image entre à l'écran (classe is-in, voir scripts/motion.ts).
+ */
+interface Props {
+  items: { t: string; x: number; y: number }[];
+}
+const { items } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <ul class="reperes" data-reperes aria-label="Ce que montre l'image">
+      {items.map((r, i) => (
+        <li class={r.x > 55 ? 'repere repere--g' : 'repere'} style={`left:${r.x}%;top:${r.y}%;--d:${i}`}>
+          <span class="repere-dot" aria-hidden="true" />
+          <span class="repere-t">{r.t}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}

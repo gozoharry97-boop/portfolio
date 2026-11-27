@@ -24,6 +24,14 @@ reperes:
   - { t: "Liste des demandes", x: 22, y: 22 }
   - { t: "Statuts lisibles", x: 34, y: 52 }
   - { t: "Version mobile", x: 86, y: 91 }
+reperesProjets:
+  - { t: "Liste des demandes", x: 24, y: 27 }
+  - { t: "Statuts lisibles", x: 37, y: 45 }
+  - { t: "Version mobile", x: 88, y: 87 }
+reperesCouverture:
+  - { t: "Liste des demandes", x: 29, y: 22 }
+  - { t: "Statuts lisibles", x: 40, y: 40 }
+  - { t: "Version mobile", x: 81, y: 93 }
 
 titreGeant: RESO Expert
 intro: "Remplacer l'email par un espace d'expertise sécurisé, où clients et experts vérifient ensemble l'authenticité de documents d'identité."

@@ -24,6 +24,14 @@ reperes:
   - { t: "Plateforme web", x: 10, y: 19 }
   - { t: "Formations par handicap", x: 34, y: 66 }
   - { t: "Mascotte Cicéron", x: 88, y: 92 }
+reperesProjets:
+  - { t: "Plateforme web", x: 10, y: 24 }
+  - { t: "Formations par handicap", x: 34, y: 68 }
+  - { t: "Mascotte Cicéron", x: 88, y: 86 }
+reperesCouverture:
+  - { t: "Plateforme web", x: 20, y: 19 }
+  - { t: "Formations par handicap", x: 38, y: 70 }
+  - { t: "Mascotte Cicéron", x: 84, y: 85 }
 
 titreGeant: Cicéron
 sousTitreGeant: "· ASC Learning"

@@ -17,6 +17,14 @@ kpi:
 couleur: "#DCE6EA"
 vignetteProjets: ../../assets/projets/polar-thumb-projets.webp
 altVignette: "PolarConnect : écran d'accueil et page projet « Bear protector »"
+reperesProjets:
+  - { t: "Lien avec un ours", x: 23, y: 26 }
+  - { t: "Projet à soutenir", x: 77, y: 46 }
+  - { t: "Dons transparents", x: 77, y: 70 }
+reperesCouverture:
+  - { t: "Lien avec un ours", x: 31, y: 36 }
+  - { t: "Projet à soutenir", x: 68, y: 30 }
+  - { t: "Dons transparents", x: 68, y: 70 }
 
 titreGeant: PolarConnect
 intro: "Une app mobile qui montre aux donateurs où va leur argent, pour transformer l'intérêt pour les ours polaires en engagement concret. Concept imaginé pour le WWF dans le cadre d'un projet académique."

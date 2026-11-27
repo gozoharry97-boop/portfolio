@@ -23,6 +23,14 @@ reperes:
   - { t: "Dossier en 4 étapes", x: 29, y: 47 }
   - { t: "Score expliqué", x: 55, y: 24 }
   - { t: "Critères détaillés", x: 70, y: 70 }
+reperesProjets:
+  - { t: "Dossier en 4 étapes", x: 27, y: 47 }
+  - { t: "Score expliqué", x: 54, y: 26 }
+  - { t: "Critères détaillés", x: 70, y: 70 }
+reperesCouverture:
+  - { t: "Dossier en 4 étapes", x: 35, y: 50 }
+  - { t: "Score expliqué", x: 55, y: 27 }
+  - { t: "Critères détaillés", x: 64, y: 70 }
 
 titreGeant: Unitoit
 intro: "Remplacer la candidature locative à l'aveugle par un score de compatibilité expliqué, pour que les étudiants comprennent leurs chances et que les bailleurs reçoivent des dossiers fiables."

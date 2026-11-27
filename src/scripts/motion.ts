@@ -112,3 +112,24 @@ function scroll() {
 rotator();
 filtres();
 scroll();
+
+/* ---------- Repères sur les images de projets ----------
+   Indépendant de GSAP : la classe is-in lance l'animation CSS quand l'image est visible
+   (si « réduire les animations » est actif, le CSS affiche les repères directement). */
+const reperes = document.querySelectorAll<HTMLElement>('[data-reperes]');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.35 },
+  );
+  reperes.forEach((el) => io.observe(el));
+} else {
+  reperes.forEach((el) => el.classList.add('is-in'));
+}

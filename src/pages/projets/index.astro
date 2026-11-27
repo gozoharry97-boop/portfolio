@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { projetsPage } from '../../data/site';
+import Reperes from '../../components/Reperes.astro';
 import CtaCoins from '../../components/CtaCoins.astro';
 
 const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
@@ -59,6 +60,7 @@ const filtres = [
                 widths={[520, 800, 1200, 1600]}
                 sizes="(max-width: 1100px) 92vw, 600px"
               />
+              <Reperes items={p.data.reperesProjets} />
               <span class={p.data.statut === 'En production' ? 'status status--live' : 'status'}>
                 {p.data.statut.replace(' · solo', '')}
               </span>
