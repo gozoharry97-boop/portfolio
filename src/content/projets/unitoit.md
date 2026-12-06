@@ -55,49 +55,56 @@ role:
   - "8 sessions de tests, 3 décisions produit, cahier des charges et business plan."
 sections:
   - label: CONTEXTE
-    titre: "743 demandes pour un studio parisien"
-    texte: "En Île-de-France, un studio parisien reçoit en moyenne 743 demandes, et 78 % des propriétaires exigent un garant familial. Unitoit met en relation locataires et bailleurs du parc privé francilien autour d'un score de compatibilité sur 100, calculé avec la même grille pour tous et toujours expliqué."
+    titre: "743 demandes pour un studio, zéro explication"
+    texte: "En Île-de-France, un studio parisien reçoit en moyenne 743 demandes, et 78 % des propriétaires exigent un garant familial. Pour un étudiant étranger ou un alternant, chercher un logement devient une suite de candidatures sans réponse, sans jamais savoir pourquoi. Unitoit met en relation locataires et bailleurs du parc privé francilien. Son cœur : un score de compatibilité sur 100, calculé avec la même grille pour tous et toujours expliqué. Le locataire comprend ses chances et sait comment les améliorer ; le bailleur reçoit des dossiers vérifiés, classés et lisibles. J'ai porté le projet seul pendant deux ans — recherche, positionnement, conception, prototype, tests."
 
   - label: LE PROBLÈME
     titre: "Un problème systémique, pas individuel"
-    texte: "Le projet part d'une expérience vécue : 5 à 8 mois de recherche en alternance, avec Visale pour seule garantie. La recherche a confirmé trois causes."
+    texte: "Le point de départ est vécu : alternant, j'ai cherché un logement 5 à 8 mois, avec Visale pour seule garantie et un statut jugé insuffisant. La recherche a confirmé que le problème dépassait mon cas. La question de conception : comment rendre la mise en relation lisible, équitable et génératrice de confiance pour les deux parties ?"
     cartes:
-      - { t: "Asymétrie d’information", d: "Le propriétaire choisit sur des critères informels, jamais communiqués." }
-      - { t: "Sélection sur l’entourage", d: "Le garant familial élimine d’office étudiants étrangers et alternants, même solvables." }
-      - { t: "Aucun retour", d: "Le candidat envoie des dizaines de dossiers sans comprendre ses refus." }
+      - { t: "Asymétrie d'information", d: "Le propriétaire choisit sur des critères jamais communiqués. Le candidat ne sait pas ce qu'on attend." }
+      - { t: "Sélection sur l'entourage", d: "Le garant familial élimine d'office les étudiants étrangers et les alternants, même solvables." }
+      - { t: "Aucun retour", d: "Des dizaines de dossiers envoyés sans évaluer ses chances ni comprendre ses refus." }
 
   - label: RECHERCHE
-    titre: "Un espace que personne n’occupait"
-    texte: "30 répondants au questionnaire et 4 entretiens semi-directifs, plusieurs mois de social listening, et un benchmark de Leboncoin, Studapart, Lokaviz, ImmoJeune, Whoomies et DossierFacile sur deux axes : recommandation expliquée et fiabilisation du dossier. Aucun ne combinait les deux."
+    titre: "Personne ne combinait recommandation et fiabilité"
+    texte: "Aucun acteur existant ne combinait recommandation expliquée et fiabilisation du dossier : c'est l'espace qu'occupe Unitoit."
+    cartes:
+      - { t: "Formulaire et entretiens", d: "30 étudiants et jeunes actifs franciliens, complétés par 4 entretiens semi-directifs (nov.–déc. 2025)." }
+      - { t: "Social listening", d: "Plusieurs mois de veille sur LinkedIn, Reddit et X." }
+      - { t: "Benchmark", d: "Leboncoin, Studapart, Lokaviz, ImmoJeune, Whoomies, DossierFacile, sur deux axes : recommandation expliquée et fiabilisation du dossier." }
+      - { t: "Personas", d: "Le locataire étudiant et le propriétaire particulier." }
     image: ../../assets/projets/unitoit-recherche.webp
     altImage: "Matrice de positionnement concurrentiel : Unitoit seul dans le quadrant simple et très transparent, face à SeLoger, PAP, Leboncoin et Appartoo."
 
   - label: DÉCISIONS DE CONCEPTION
     titre: "Un score, jamais sans ses raisons"
-    texte: "Chaque choix d'interface devait servir la lisibilité et l'équité."
+    texte: ""
     cartes:
-      - { t: "Score + raisons", d: "2 à 4 raisons en langage clair et un conseil actionnable, compris en moins de 10 secondes." }
-      - { t: "La même grille pour tous", d: "Chaque critère a un poids fixe et identique pour tous les candidats." }
-      - { t: "Un Boost honnête", d: "Il augmente la visibilité parmi des scores proches, sans jamais modifier le score." }
-      - { t: "Ne pas stocker les documents", d: "Appui sur DossierFacile : lecture seule, filigrane, consultations tracées." }
+      - { t: "Des raisons sous chaque score", d: "2 à 4 raisons en langage clair et un conseil actionnable. Compréhensible en moins de 10 secondes, jamais « vous n'avez aucune chance » : le message reste constructif." }
+      - { t: "La même grille pour tous", d: "L'équité, c'est l'égalité des critères, pas des résultats. Revenus, garant, situation pro, complétude : un poids fixe et identique pour chaque candidat." }
+      - { t: "Un Boost qui ne touche pas au score", d: "Le Boost payant est purement positionnel — il augmente la visibilité parmi des scores proches sans modifier le score. Un excellent dossier reste devant un bon dossier boosté." }
+      - { t: "Ne pas stocker les documents sensibles", d: "Unitoit s'appuie sur DossierFacile ; les pièces restent en lecture seule, filigranées, chaque consultation tracée. La confiance se construit aussi sur ce que le produit refuse de faire." }
     citation: "Vos revenus représentent 2,8 fois le loyer, en dessous des 3 fois souvent demandés."
     image: ../../assets/projets/unitoit-decisions.webp
     altImage: "Trois écrans annotés d'Unitoit : le score et ses raisons, la liste des annonces avec leur compatibilité, et la vue propriétaire des candidats."
 
   - label: TESTER ET ITÉRER
     titre: "Trois frictions, trois décisions"
-    texte: "8 sessions qualitatives sur le prototype Figma : 4 avec des étudiants, 4 avec des propriétaires."
+    texte: "8 sessions sur prototype Figma (4 étudiants, 4 propriétaires), observation directe et débrief à chaud."
     cartes:
-      - { t: "Le score paraissait arbitraire", d: "Raisons et conseil d’amélioration deviennent obligatoires sous chaque score." }
-      - { t: "Le dossier faisait abandonner", d: "Barre de progression, étapes nommées, validation visuelle à chaque palier." }
-      - { t: "L’app semblait trop froide", d: "Direction artistique plus chaleureuse, surtout au dépôt des pièces sensibles." }
+      - { t: "Le score paraissait arbitraire", d: "« Je vois 67/100, mais je ne sais pas pourquoi ce n'est pas 80. » → Les 2 à 4 raisons et le conseil deviennent obligatoires sous chaque score." }
+      - { t: "Le dossier faisait abandonner", d: "« Trop d'étapes, j'ai failli arrêter au milieu. » → Constitution repensée : barre de progression, étapes nommées, validation visuelle à chaque palier." }
+      - { t: "L'app semblait trop froide", d: "« Je n'ai pas envie de lui confier mes docs. » → Direction artistique plus chaleureuse, surtout au moment du dépôt des pièces sensibles." }
     image: ../../assets/projets/unitoit-tests.webp
     altImage: "Avant / après de l'écran de dossier : l'ancienne direction artistique, jugée froide par les testeurs, et la nouvelle, plus chaleureuse."
 
   - label: RÉSULTATS ET LIMITES
-    titre: "La transparence est une fonctionnalité"
-    texte: "Livré : un prototype haute fidélité testé et itéré, le cahier des charges, les spécifications, la stratégie de lancement et le business plan. Les tests sont qualitatifs ; prochains indicateurs : compréhension du score d'au moins 4/5 et 70 % de profils terminés."
+    titre: "Ce qui a été livré, ce que je retiens"
+    texte: "Un prototype haute fidélité des parcours locataire et propriétaire, testé et itéré, accompagné du cahier des charges, des spécifications, de la stratégie de lancement et du business plan (équipe de trois dimensionnée pour le MVP)."
     cartes:
-      - { t: "Expliquer crée la confiance", d: "Un score sans explication reproduit l’opacité qu’il prétend corriger." }
-      - { t: "L’émotion compte", d: "Une interface trop sobre peut freiner le dépôt de documents sensibles." }
+      - { t: "Ce que les tests ne disent pas encore", d: "8 sessions qualitatives : des tendances, pas des mesures. Prochains indicateurs — compréhension du score ≥ 4/5, et 70 % des inscrits qui terminent leur profil." }
+      - { t: "La transparence est une fonctionnalité, pas un argument", d: "Un score sans explication reproduit l'opacité qu'il prétend corriger." }
+      - { t: "La confiance passe aussi par l'émotion", d: "Une interface trop « sérieuse » peut freiner le dépôt de documents sensibles." }
+      - { t: "Porter un produit seul oblige à penser au-delà de l'écran", d: "Positionnement, modèle économique, RGPD : chaque choix d'interface devait tenir face à ces réalités." }
 ---
