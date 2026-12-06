@@ -161,7 +161,7 @@ const exp = horsChamp.lab[0];
 
         <div class="insta" data-reveal>
           <p class="insta-p serif">Toutes les séries sont sur Instagram.</p>
-          <a href={site.instagram} class="insta-btn" target="_blank" rel="noopener">
+          <a href={site.instagram} class="cta-k" target="_blank" rel="noopener">
             @harry_2court<span class="sr-only"> (nouvel onglet)</span>
           </a>
         </div>
@@ -182,13 +182,13 @@ const exp = horsChamp.lab[0];
       </div>
     </div>
     <div class="lb-stage">
-      <button type="button" class="lb-btn lb-nav" data-lb-prev aria-label="Photo précédente">Précédente</button>
+      <button type="button" class="cta-k cta-k--dark cta-k--sm lb-nav" data-lb-prev aria-label="Photo précédente">Précédente</button>
       <div class="lb-imgwrap"><img class="lb-img" data-lb-img alt="" /></div>
-      <button type="button" class="lb-btn lb-nav" data-lb-next aria-label="Photo suivante">Suivante</button>
+      <button type="button" class="cta-k cta-k--dark cta-k--sm lb-nav" data-lb-next aria-label="Photo suivante">Suivante</button>
     </div>
     <div class="lb-bottom">
       <div class="lb-thumbs" data-lb-thumbs></div>
-      <a href={site.instagram} class="lb-ig" target="_blank" rel="noopener">VOIR LA SÉRIE SUR INSTAGRAM</a>
+      <a href={site.instagram} class="cta-k cta-k--dark cta-k--sm lb-ig" target="_blank" rel="noopener">VOIR LA SÉRIE SUR INSTAGRAM</a>
     </div>
   </dialog>
   <script type="application/json" id="series-data" set:html={JSON.stringify(visionneuse)} />
@@ -693,19 +693,6 @@ const exp = horsChamp.lab[0];
     font-size: clamp(30px, 3.4vw, 48px);
     line-height: 1.05;
   }
-  .insta-btn {
-    text-decoration: none;
-    background: var(--text);
-    color: var(--bg);
-    padding: 16px 26px;
-    border-radius: 999px;
-    font-weight: 500;
-    font-size: 16px;
-  }
-  .insta-btn:hover {
-    background: var(--accent);
-    color: #fff;
-  }
 
   /* Visionneuse */
   .lb {
@@ -794,13 +781,7 @@ const exp = horsChamp.lab[0];
     cursor: pointer;
   }
   .lb-nav {
-    width: auto;
-    padding: 0 18px;
-    border-radius: 999px;
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    align-self: center;
   }
   .lb-btn:hover {
     border-color: var(--bg);
@@ -853,20 +834,6 @@ const exp = horsChamp.lab[0];
     width: 100%;
     height: 100%;
     object-fit: cover;
-  }
-  .lb-ig {
-    font-family: var(--mono);
-    font-size: 13px;
-    letter-spacing: 0.06em;
-    color: var(--bg);
-    text-decoration: none;
-    border: 1px solid #4a4844;
-    padding: 12px 18px;
-    border-radius: 999px;
-  }
-  .lb-ig:hover {
-    color: var(--accent-dark-2);
-    border-color: var(--accent-dark-2);
   }
   .lb :focus-visible {
     outline-color: var(--bg);

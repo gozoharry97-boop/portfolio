@@ -11,8 +11,8 @@ const { disponible, experiences, competences } = parcours;
       <h2 id="dispo-titre" class="dispo-titre">{disponible.titre}</h2>
       <p class="dispo-p">{disponible.texte}</p>
       <div class="dispo-ctas">
-        <a href="#contact" class="btn-white">Parlons-en</a>
-        <a href={site.cv} class="btn-ghost" download>Télécharger mon CV</a>
+        <a href="#contact" class="cta-k cta-k--on-accent">Parlons-en</a>
+        <a href={site.cv} class="cta-k cta-k--on-accent" download>Télécharger mon CV</a>
       </div>
     </div>
     <div class="ring" aria-hidden="true">
@@ -132,34 +132,6 @@ const { disponible, experiences, competences } = parcours;
     flex-wrap: wrap;
     gap: 12px;
     margin-top: 36px;
-  }
-  .btn-white,
-  .btn-ghost {
-    text-decoration: none;
-    padding: 16px 26px;
-    border-radius: 999px;
-    font-weight: 500;
-    font-size: 16px;
-    transition:
-      background-color 0.25s,
-      color 0.25s;
-  }
-  .btn-white {
-    background: #fff;
-    color: var(--text);
-  }
-  .btn-white:hover {
-    background: var(--text);
-    color: #fff;
-  }
-  .btn-ghost {
-    color: #fff;
-    border: 1px solid rgb(255 255 255 / 0.6);
-    padding: 15px 26px;
-  }
-  .btn-ghost:hover {
-    background: #fff;
-    color: var(--accent);
   }
   .dispo :focus-visible {
     outline-color: #fff;

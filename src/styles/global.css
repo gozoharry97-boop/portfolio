@@ -137,54 +137,6 @@ figure {
   color: var(--accent);
 }
 
-/* Boutons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  border-radius: 999px;
-  font-weight: 500;
-  padding: 16px 26px;
-  font-size: 16px;
-  line-height: 1.2;
-  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
-}
-.btn--accent {
-  background: var(--accent);
-  color: #fff;
-}
-.btn--accent:hover {
-  background: #2a1de0;
-  color: #fff;
-}
-.btn--dark {
-  background: var(--text);
-  color: var(--bg);
-  padding: 11px 18px;
-  font-size: 15px;
-}
-.btn--dark:hover {
-  background: var(--accent);
-  color: #fff;
-}
-.btn--outline {
-  border: 1px solid var(--text);
-  padding: 15px 26px;
-}
-.btn--outline:hover {
-  background: var(--text);
-  color: var(--bg);
-}
-.arr {
-  display: inline-block;
-  transition: transform 0.3s var(--ease-out);
-}
-a:hover .arr,
-.card:hover .arr {
-  transform: translateX(6px);
-}
-
 .tag {
   display: inline-block;
   font-size: 13px;
@@ -318,86 +270,99 @@ a:hover .arr,
 }
 
 /* ==========================================================================
-   Bouton « à coins » (maquette du 27/11) : cadre fin + 4 croix aux angles
-   qui s'écartent au survol de la carte parente (.card) ou du bouton lui-même
+   Bouton unique du site (modèle « Voir l'étude de cas ») : cadre fin, coins
+   légèrement arrondis et 4 petits ronds pleins aux angles, qui s'écartent au
+   survol du bouton ou de la carte parente (.card).
+   Tailles : --sm (menu), défaut, --lg (formulaire).
+   Fonds : défaut (clair), --dark (fond noir), --on-accent (fond bleu).
    ========================================================================== */
+@property --k {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0e0e0e;
+}
 .cta-k {
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   align-self: flex-start;
   padding: 16px 24px;
   border: 1px solid rgb(14 14 14 / 0.22);
+  border-radius: 6px;
+  background: transparent;
   font-family: var(--mono);
   font-size: 13px;
   font-weight: 500;
+  line-height: 1.2;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text);
   white-space: nowrap;
   text-decoration: none;
-  transition:
-    border-color 0.3s,
-    color 0.3s;
+  cursor: pointer;
   --k: var(--text);
   --k-hover: var(--accent);
+  transition:
+    border-color 0.3s,
+    color 0.3s,
+    --k 0.3s;
 }
-.cta-k .k {
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  transition: transform 0.35s var(--ease-out);
-}
-.cta-k .k::before,
-.cta-k .k::after {
+.cta-k::before {
   content: '';
   position: absolute;
-  background: var(--k);
-  transition: background 0.3s;
+  inset: -3px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, var(--k) 0 2.5px, transparent 3px) left top / 6px 6px no-repeat,
+    radial-gradient(circle, var(--k) 0 2.5px, transparent 3px) right top / 6px 6px no-repeat,
+    radial-gradient(circle, var(--k) 0 2.5px, transparent 3px) left bottom / 6px 6px no-repeat,
+    radial-gradient(circle, var(--k) 0 2.5px, transparent 3px) right bottom / 6px 6px no-repeat;
+  transition: inset 0.35s var(--ease-out);
 }
-.cta-k .k::before {
-  left: 4px;
-  top: 0;
-  width: 1px;
-  height: 9px;
-}
-.cta-k .k::after {
-  left: 0;
-  top: 4px;
-  width: 9px;
-  height: 1px;
-}
-.cta-k .tl { left: -5px; top: -5px; }
-.cta-k .tr { right: -5px; top: -5px; }
-.cta-k .bl { left: -5px; bottom: -5px; }
-.cta-k .br { right: -5px; bottom: -5px; }
 .card:hover .cta-k,
 .card:focus-visible .cta-k,
-a.cta-k:hover,
-a.cta-k:focus-visible {
+.cta-k:hover,
+.cta-k:focus-visible {
   border-color: var(--k-hover);
   color: var(--k-hover);
+  --k: var(--k-hover);
 }
-.card:hover .cta-k .k::before,
-.card:hover .cta-k .k::after,
-.card:focus-visible .cta-k .k::before,
-.card:focus-visible .cta-k .k::after,
-a.cta-k:hover .k::before,
-a.cta-k:hover .k::after,
-a.cta-k:focus-visible .k::before,
-a.cta-k:focus-visible .k::after {
-  background: var(--k-hover);
+.card:hover .cta-k::before,
+.card:focus-visible .cta-k::before,
+.cta-k:hover::before,
+.cta-k:focus-visible::before {
+  inset: -7px;
 }
-.card:hover .cta-k .tl, a.cta-k:hover .tl { transform: translate(-4px, -4px); }
-.card:hover .cta-k .tr, a.cta-k:hover .tr { transform: translate(4px, -4px); }
-.card:hover .cta-k .bl, a.cta-k:hover .bl { transform: translate(-4px, 4px); }
-.card:hover .cta-k .br, a.cta-k:hover .br { transform: translate(4px, 4px); }
+.cta-k:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.cta-k--sm {
+  padding: 10px 16px;
+  font-size: 12px;
+}
+.cta-k--lg {
+  padding: 20px 32px;
+  font-size: 14px;
+}
 .cta-k--dark {
   border-color: rgb(244 243 239 / 0.35);
   color: var(--bg);
   --k: var(--bg);
   --k-hover: var(--accent-dark-2);
+}
+.cta-k--on-accent {
+  border-color: rgb(255 255 255 / 0.45);
+  color: #fff;
+  --k: #fff;
+  --k-hover: #fff;
+}
+.cta-k--on-accent:hover,
+.cta-k--on-accent:focus-visible {
+  border-color: #fff;
+  background: rgb(255 255 255 / 0.1);
 }
 
 .serif {

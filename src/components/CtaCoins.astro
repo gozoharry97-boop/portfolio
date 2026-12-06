@@ -16,8 +16,6 @@ const Tag = href ? 'a' : 'span';
   target={externe ? '_blank' : undefined}
   rel={externe ? 'noopener' : undefined}
 >
-  <span class="k tl" aria-hidden="true"></span><span class="k tr" aria-hidden="true"></span><span
-    class="k bl"
-    aria-hidden="true"></span><span class="k br" aria-hidden="true"></span><slot />
+  <slot />
   {externe && <span class="sr-only">(nouvel onglet)</span>}
 </Tag>
