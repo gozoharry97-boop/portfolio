@@ -26,7 +26,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <span class="ln"><span style="--i:2" class="accent">complexes.</span></span>
         </h1>
         <p class="rotator">
-          → <span class="sr-only">Je conçois des </span><span
+          <span class="sr-only">Je conçois des </span><span
             class="accent"
             data-rotator={JSON.stringify(home.motsDefilants)}
             aria-live="off">{home.motsDefilants[0]}</span
@@ -37,10 +37,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
           utilisateur jusqu'à la mise en production.
         </p>
         <div class="ctas">
-          <a href="#projets" class="btn btn--accent">Voir mes projets <span class="arr" aria-hidden="true">→</span></a>
+          <a href="#projets" class="btn btn--accent">Voir mes projets</a>
           <a href={site.cv} class="btn btn--outline" download>Télécharger mon CV</a>
         </div>
-        <a href="/a-propos" class="more">Découvrir mon parcours <span class="arr" aria-hidden="true">→</span></a>
+        <a href="/a-propos" class="more">Découvrir mon parcours</a>
       </div>
       <figure class="hero-photo">
         <div class="photo">
@@ -94,7 +94,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <p class="label">(Projets sélectionnés)</p>
         <h2 class="h2 head-title">Des problèmes complexes, des solutions testées</h2>
       </div>
-      <a href="/projets" class="more-dark">Tous les projets <span class="arr" aria-hidden="true">→</span></a>
+      <a href="/projets" class="more-dark">Tous les projets</a>
     </div>
 
     {
@@ -177,14 +177,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <a href="/hors-champ#lab" class="hc-door hc-door--lab" data-reveal>
         <span class="hc-k">01 / LAB</span>
         <span>
-          <span class="hc-big">Lab <span aria-hidden="true">↗</span></span>
+          <span class="hc-big">Lab</span>
           <span class="hc-sub">Apps codées avec l'IA, à tester</span>
         </span>
       </a>
       <a href="/hors-champ#photo" class="hc-door hc-door--photo" data-reveal>
         <span class="hc-k">02 / PHOTO</span>
         <span>
-          <span class="hc-big serif">Photo <span aria-hidden="true">↗</span></span>
+          <span class="hc-big serif">Photo</span>
           <span class="hc-sub">6 séries pour des marques et des événements</span>
         </span>
       </a>

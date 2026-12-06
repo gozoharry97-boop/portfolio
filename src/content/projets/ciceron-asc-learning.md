@@ -57,7 +57,7 @@ role:
 sections:
   - label: CONTEXTE
     titre: "Nommé référent handicap, et seul"
-    texte: "En France, chaque école, entreprise ou association peut désigner un référent handicap. Dans les faits, il est souvent nommé sans formation, cumule ce rôle avec un autre métier, et se retrouve seul face à des situations très variées. Sur un brief d'ASC Learning, nous avons conçu à quatre une plateforme pour l'accompagner, de la recherche aux maquettes : formation interactive, ressources et communauté, portées par une mascotte — Cicéron, une taupe enquêtrice. J'ai mené une partie des entretiens et conçu le module de formation interactive sur l'accessibilité."
+    texte: "En France, chaque école, entreprise ou association peut désigner un référent handicap. Dans les faits, il est souvent nommé sans formation, cumule ce rôle avec un autre métier, et se retrouve seul face à des situations très variées. Sur un brief d'ASC Learning, nous avons conçu à quatre une plateforme pour l'accompagner, de la recherche aux maquettes : formation interactive, ressources et communauté, portées par une mascotte : Cicéron, une taupe enquêtrice. J'ai mené une partie des entretiens et conçu le module de formation interactive sur l'accessibilité."
 
   - label: LE PROBLÈME
     titre: "Isolés, pressés, noyés d'infos"
@@ -86,7 +86,7 @@ sections:
     cartes:
       - { t: "Abandonner le chatbot omniprésent", d: "Seule hypothèse invalidée : les référents rejetaient l'outil intrusif, la surcharge et le ton infantilisant. Remplacé par une aide ponctuelle, contextuelle, désactivable." }
       - { t: "Une gamification douce", d: "On garde ce qui valorise (badges partageables sur LinkedIn, scores de participation, cartes à collectionner, récapitulatifs) et on écarte ce qui distrait." }
-      - { t: "Cicéron, enquêteur plutôt que héros", d: "Trois univers explorés (héros, aventurier, enquêteur) ; l'enquêteur l'emporte car il répond à l'écart théorie / terrain — chaque formation devient une enquête à partir de cas pratiques. Son nom : Cicéron, pour qui le sage peut être heureux même aveugle et sourd." }
+      - { t: "Cicéron, enquêteur plutôt que héros", d: "Trois univers explorés (héros, aventurier, enquêteur) ; l'enquêteur l'emporte car il répond à l'écart théorie / terrain : chaque formation devient une enquête à partir de cas pratiques. Son nom : Cicéron, pour qui le sage peut être heureux même aveugle et sourd." }
     image: ../../assets/projets/asc-mascotte.webp
     altImage: "Les trois explorations de la mascotte (le sage, l'explorateur, le détective retenu) et les personnages secondaires."
 

@@ -57,10 +57,10 @@ role:
 sections:
   - label: CONTEXTE
     titre: "Vérifier une identité, sans l'email"
-    texte: "RESOCOM lutte contre la fraude documentaire : son réseau d'experts authentifie des pièces d'identité pour des entreprises, surtout financières, qui doivent valider l'identité de leurs clients. J'ai conçu RESO Expert de bout en bout — recherche, UX/UI, suivi du développement. Les clients y déposent leurs documents, échangent avec un expert et reçoivent un rapport ; les experts traitent dans un espace dédié ; un espace d'administration supervise l'ensemble."
+    texte: "RESOCOM lutte contre la fraude documentaire : son réseau d'experts authentifie des pièces d'identité pour des entreprises, surtout financières, qui doivent valider l'identité de leurs clients. J'ai conçu RESO Expert de bout en bout : recherche, UX/UI, suivi du développement. Les clients y déposent leurs documents, échangent avec un expert et reçoivent un rapport ; les experts traitent dans un espace dédié ; un espace d'administration supervise l'ensemble."
 
   - label: LE PROBLÈME
-    titre: "Tout passait par email — et c'était le problème"
+    titre: "Tout passait par email, et c'était le problème"
     texte: "Des pièces d'identité en pièce jointe, parfois sur plusieurs boîtes, traitées au fil de l'eau sans vue d'ensemble. Trois risques :"
     cartes:
       - { t: "Sécurité", d: "Des données sensibles dans des boîtes mail classiques." }
@@ -91,9 +91,9 @@ sections:
     titre: "Concevoir autour de la demande, pas de la messagerie"
     texte: ""
     cartes:
-      - { t: "Une demande = une conversation", d: "Chaque dossier a son fil, ses documents, son statut. Tout le contexte d'une vérification au même endroit — ce que l'email ne permettait pas." }
+      - { t: "Une demande = une conversation", d: "Chaque dossier a son fil, ses documents, son statut. Tout le contexte d'une vérification au même endroit, ce que l'email ne permettait pas." }
       - { t: "Un formulaire de dépôt structuré", d: "À la création, le client précise catégorie, numéro, provenance et qualité de la copie. L'expert a l'essentiel dès le départ, moins d'allers-retours." }
-      - { t: "Trois espaces, un seul modèle", d: "Client, Expert et SuperAdmin partagent les mêmes objets — demande, statut, document, rapport. Rien à réapprendre d'un profil à l'autre, et un dev simplifié." }
+      - { t: "Trois espaces, un seul modèle", d: "Client, Expert et SuperAdmin partagent les mêmes objets : demande, statut, document, rapport. Rien à réapprendre d'un profil à l'autre, et un dev simplifié." }
       - { t: "Un espace témoin pour valider le mobile", d: "J'ai décliné l'espace Client en mobile pour tester le comportement des composants sur petit écran ; les autres espaces reposent sur les mêmes règles." }
     image: ../../assets/projets/reso-decisions.webp
     altImage: "Trois écrans de RESO Expert : le formulaire « Envoyez une demande », la liste des demandes avec son fil, et la vue Expert."
@@ -108,9 +108,9 @@ sections:
     titre: "Trois itérations, une par fonctionnalité clé"
     texte: "Trois itérations de tests qualitatifs, 4 participants experts et clients."
     cartes:
-      - { t: "Itération 1 · Faciliter le premier échange", d: "Les testeurs ne voyaient pas comment contacter un expert ni transmettre un document. → Bouton « + » bien visible et formulaire de création simplifié." }
-      - { t: "Itération 2 · Rendre l'avancement lisible", d: "Après envoi, impossible de savoir si la demande était reçue, prise en charge ou traitée. → Trois statuts explicites, visibles dans la liste et le dossier." }
-      - { t: "Itération 3 · Rendre le résultat compréhensible", d: "Le verdict et les raisons d'une non-conformité restaient flous. → Verdict mis en avant, observations structurées, certificat plus simple à consulter et télécharger." }
+      - { t: "Itération 1 · Faciliter le premier échange", d: "Les testeurs ne voyaient pas comment contacter un expert ni transmettre un document. Décision : Bouton « + » bien visible et formulaire de création simplifié." }
+      - { t: "Itération 2 · Rendre l'avancement lisible", d: "Après envoi, impossible de savoir si la demande était reçue, prise en charge ou traitée. Décision : Trois statuts explicites, visibles dans la liste et le dossier." }
+      - { t: "Itération 3 · Rendre le résultat compréhensible", d: "Le verdict et les raisons d'une non-conformité restaient flous. Décision : Verdict mis en avant, observations structurées, certificat plus simple à consulter et télécharger." }
     image: ../../assets/projets/reso-tests.webp
     altImage: "Écrans finaux de RESO Expert annotés avec les changements issus des trois itérations de tests."
 
@@ -118,7 +118,7 @@ sections:
     titre: "Ce qui a été livré, ce que je retiens"
     texte: "RESO Expert en production, ses trois espaces, les échanges sortis de l'email vers un espace sécurisé et traçable. Chaque fonctionnalité clé validée par une itération de test avant livraison."
     cartes:
-      - { t: "Ce que je mesurerais ensuite", d: "Pas de suivi des données après lancement. Je définirais dès le cadrage les indicateurs — temps moyen de traitement, demandes en attente, taux de conformité — ceux que j'avais d'ailleurs intégrés au tableau de bord." }
+      - { t: "Ce que je mesurerais ensuite", d: "Pas de suivi des données après lancement. Je définirais dès le cadrage les indicateurs (temps moyen de traitement, demandes en attente, taux de conformité), ceux que j'avais d'ailleurs intégrés au tableau de bord." }
       - { t: "La sécurité ne suffit pas à créer la confiance", d: "Ce qui rassure, c'est de savoir où en est sa demande et pourquoi un document est accepté ou refusé." }
       - { t: "Seul designer oblige à documenter", d: "Tests, spécifications et design system sont devenus mes outils de dialogue avec le PO et les devs." }
 ---

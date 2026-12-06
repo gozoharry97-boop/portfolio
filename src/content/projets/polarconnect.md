@@ -49,7 +49,7 @@ role:
 sections:
   - label: CONTEXTE
     titre: "De l'émotion, mais peu de dons"
-    texte: "Le WWF fait face à un paradoxe : l'intérêt du public pour les ours polaires est réel, mais les dons restent limités. Les campagnes suscitent de l'émotion, sans montrer ce que deviennent les dons ni qui ils soutiennent. PolarConnect — concept d'app mobile — fait le pont entre le grand public et les ours suivis sur le terrain. Chaque ours a sa fiche et son parcours GPS, chaque don est relié à un projet, et le parcours de don est simplifié."
+    texte: "Le WWF fait face à un paradoxe : l'intérêt du public pour les ours polaires est réel, mais les dons restent limités. Les campagnes suscitent de l'émotion, sans montrer ce que deviennent les dons ni qui ils soutiennent. PolarConnect, un concept d'app mobile, fait le pont entre le grand public et les ours suivis sur le terrain. Chaque ours a sa fiche et son parcours GPS, chaque don est relié à un projet, et le parcours de don est simplifié."
 
   - label: LE PROBLÈME
     titre: "« Je ne sais jamais si ça sert vraiment »"
@@ -73,7 +73,7 @@ sections:
     texte: ""
     cartes:
       - { t: "Créer le lien avec un ours", d: "Pour que le don arrive comme une suite logique. Chaque ours a sa fiche (photo, espèce, date de découverte) et son parcours GPS, suivi du bouton « Faire un don »." }
-      - { t: "Un don en 3 étapes, relié à un projet", d: "Ma responsabilité principale. Contre l'opacité et les parcours longs : projet et cagnotte → montant (unique ou mensuel) et paiement → confirmation. Le CTA reste toujours visible." }
+      - { t: "Un don en 3 étapes, relié à un projet", d: "Ma responsabilité principale. Contre l'opacité et les parcours longs : projet et cagnotte, puis montant (unique ou mensuel) et paiement, puis confirmation. Le CTA reste toujours visible." }
       - { t: "Voir où va l'argent", d: "La page projet affiche l'objectif, le montant récolté et les derniers dons." }
     image: ../../assets/projets/polar-decisions.webp
     altImage: "Écrans de PolarConnect : la fiche de l'ourse Lisy avec son parcours GPS, puis le don en 3 écrans, du projet à la confirmation."
